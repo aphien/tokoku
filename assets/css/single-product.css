@@ -2193,26 +2193,6 @@ button.share-label:hover,
         stroke: #ffffff;
         filter: none;
     }
-
-    @media (max-width: 480px) {
-        .product-tabs-nav {
-            padding: 4px;
-            gap: 4px;
-        }
-        .product-tab-btn {
-            padding: 7px 11px;
-            font-size: 0.775rem;
-            gap: 5px;
-            min-height: 36px;
-        }
-        .product-tab-btn span {
-            font-size: 0.775rem;
-        }
-        .product-tab-btn .tab-btn-icon {
-            width: 14px;
-            height: 14px;
-        }
-    }
     .product-value-highlights {
         grid-template-columns: 1fr;
         gap: 12px;
@@ -2342,6 +2322,26 @@ button.share-label:hover,
         justify-content: center;
         padding: 14px 20px;
         font-size: var(--fs-sm) !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-tabs-nav {
+        padding: 4px;
+        gap: 4px;
+    }
+    .product-tab-btn {
+        padding: 7px 11px;
+        font-size: 0.775rem;
+        gap: 5px;
+        min-height: 36px;
+    }
+    .product-tab-btn span {
+        font-size: 0.775rem;
+    }
+    .product-tab-btn .tab-btn-icon {
+        width: 14px;
+        height: 14px;
     }
 }
 

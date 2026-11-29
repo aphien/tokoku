@@ -12,9 +12,21 @@ global $wp_query;
 $total_products = $wp_query->found_posts;
 $current_term   = get_queried_object();
 $is_cat_archive = is_tax( 'kategori_produk' );
-$page_title     = $is_cat_archive ? single_term_title( '', false ) : __( 'Katalog Semua Produk', 'tokoku' );
-$page_desc      = $is_cat_archive && ! empty( $current_term->description ) ? $current_term->description : __( 'Temukan koleksi plakat akrilik, kayu, kristal, piala & souvenir berkualitas dengan pengerjaan presisi dan pengiriman cepat ke seluruh Indonesia.', 'tokoku' );
-$all_cats       = get_terms( array( 'taxonomy' => 'kategori_produk', 'hide_empty' => false ) );
+$is_tag_archive = is_tax( 'tag_produk' );
+$is_tax_archive = ( $is_cat_archive || $is_tag_archive );
+
+if ( $is_cat_archive ) {
+    $page_title = single_term_title( '', false );
+} elseif ( $is_tag_archive ) {
+    $page_title = '#' . single_term_title( '', false );
+} else {
+    $page_title = __( 'Katalog Semua Produk', 'tokoku' );
+}
+
+$page_desc = ( $is_tax_archive && ! empty( $current_term->description ) )
+    ? $current_term->description
+    : __( 'Temukan koleksi plakat akrilik, kayu, kristal, piala & souvenir berkualitas dengan pengerjaan presisi dan pengiriman cepat ke seluruh Indonesia.', 'tokoku' );
+$all_cats  = get_terms( array( 'taxonomy' => 'kategori_produk', 'hide_empty' => false ) );
 ?>
 
 <main id="main-content" class="site-main product-archive">
@@ -24,7 +36,7 @@ $all_cats       = get_terms( array( 'taxonomy' => 'kategori_produk', 'hide_empty
         <nav class="archive-breadcrumbs" aria-label="Breadcrumb">
             <a href="<?php echo esc_url( home_url( '/' ) ); ?>">Beranda</a>
             <span class="sep">/</span>
-            <?php if ( $is_cat_archive ) : ?>
+            <?php if ( $is_tax_archive ) : ?>
                 <a href="<?php echo esc_url( get_post_type_archive_link( 'produk' ) ); ?>">Katalog Produk</a>
                 <span class="sep">/</span>
                 <span class="current"><?php echo esc_html( $page_title ); ?></span>
@@ -53,7 +65,7 @@ $all_cats       = get_terms( array( 'taxonomy' => 'kategori_produk', 'hide_empty
         <div class="archive-filter-bar">
             <div class="category-pill-bar" role="tablist" aria-label="<?php esc_attr_e( 'Filter Kategori', 'tokoku' ); ?>">
                 <a href="<?php echo esc_url( get_post_type_archive_link( 'produk' ) ); ?>" 
-                   class="category-pill <?php echo ! $is_cat_archive ? 'active' : ''; ?>" 
+                   class="category-pill <?php echo ! $is_tax_archive ? 'active' : ''; ?>" 
                    title="<?php esc_attr_e( 'Semua Produk', 'tokoku' ); ?>" 
                    aria-label="<?php esc_attr_e( 'Semua Produk', 'tokoku' ); ?>">
                     <span class="pill-icon">
@@ -88,13 +100,13 @@ $all_cats       = get_terms( array( 'taxonomy' => 'kategori_produk', 'hide_empty
 
             <!-- Sort Dropdown -->
             <div class="archive-sort-wrap">
-                <form action="<?php echo esc_url( $is_cat_archive ? get_term_link( $current_term ) : get_post_type_archive_link( 'produk' ) ); ?>" method="get" class="sort-form">
+                <form action="<?php echo esc_url( ( $is_tax_archive && $current_term && ! is_wp_error( $current_term ) ) ? get_term_link( $current_term ) : get_post_type_archive_link( 'produk' ) ); ?>" method="get" class="sort-form">
                     <svg class="sort-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="4" y1="6" x2="20" y2="6"></line>
                         <line x1="6" y1="12" x2="18" y2="12"></line>
                         <line x1="8" y1="18" x2="16" y2="18"></line>
                     </svg>
-                    <?php if ( ! $is_cat_archive ) : ?>
+                    <?php if ( ! $is_tax_archive && ! get_option( 'permalink_structure' ) ) : ?>
                         <input type="hidden" name="post_type" value="produk">
                     <?php endif; ?>
                     <select name="orderby" onchange="this.form.submit()" aria-label="Urutkan Produk">
@@ -122,7 +134,7 @@ $all_cats       = get_terms( array( 'taxonomy' => 'kategori_produk', 'hide_empty
                 <div class="sidebar-widget">
                     <h4 class="widget-title">Kategori Produk</h4>
                     <ul class="category-list">
-                        <li class="<?php echo ! $is_cat_archive ? 'current-cat' : ''; ?>">
+                        <li class="<?php echo ! $is_tax_archive ? 'current-cat' : ''; ?>">
                             <a href="<?php echo esc_url( get_post_type_archive_link( 'produk' ) ); ?>">
                                 <span class="cat-link-inner">
                                     <span class="cat-bullet"></span>

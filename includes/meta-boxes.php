@@ -37,22 +37,43 @@ function tokoku_produk_meta_box_callback( $post ) {
     wp_nonce_field( 'tokoku_save_gallery', 'tokoku_gallery_nonce' );
 
     // Get all values
-    $harga          = get_post_meta( $post->ID, '_produk_harga', true );
-    $harga_diskon   = get_post_meta( $post->ID, '_produk_harga_diskon', true );
-    $multi_pilihan  = get_post_meta( $post->ID, '_produk_multi_pilihan', true );
-    $multi_harga    = get_post_meta( $post->ID, '_produk_multi_harga', true );
-    
-    $sku            = get_post_meta( $post->ID, '_produk_sku', true );
-    $warna          = get_post_meta( $post->ID, '_produk_pilihan_warna', true );
-    $catatan        = get_post_meta( $post->ID, '_produk_catatan', true );
-    $stok           = get_post_meta( $post->ID, '_produk_stok', true );
-    $jumlah_stok    = get_post_meta( $post->ID, '_produk_jumlah_stok', true );
-    $label_khusus   = get_post_meta( $post->ID, '_produk_label_khusus', true );
-    $label_khusus_icon = get_post_meta( $post->ID, '_produk_label_khusus_icon', true );
-    $berat          = get_post_meta( $post->ID, '_produk_berat', true );
-    $wa_text        = get_post_meta( $post->ID, '_produk_whatsapp_text', true );
-    $rating         = get_post_meta( $post->ID, '_produk_rating', true );
-    $review_count   = get_post_meta( $post->ID, '_produk_review_count', true );
+    $harga             = get_post_meta( $post->ID, '_produk_harga', true );
+    $harga_diskon      = get_post_meta( $post->ID, '_produk_harga_diskon', true );
+    $multi_pilihan     = get_post_meta( $post->ID, '_produk_multi_pilihan', true );
+    $multi_harga       = get_post_meta( $post->ID, '_produk_multi_harga', true );
+
+    $sku               = get_post_meta( $post->ID, '_produk_sku', true );
+    $warna             = get_post_meta( $post->ID, '_produk_pilihan_warna', true );
+    $catatan           = get_post_meta( $post->ID, '_produk_catatan', true );
+    $stok              = get_post_meta( $post->ID, '_produk_stok', true );
+    $jumlah_stok       = get_post_meta( $post->ID, '_produk_jumlah_stok', true );
+    $label_khusus      = trim( (string) get_post_meta( $post->ID, '_produk_label_khusus', true ) );
+    $label_khusus_icon = trim( (string) get_post_meta( $post->ID, '_produk_label_khusus_icon', true ) );
+    $berat             = get_post_meta( $post->ID, '_produk_berat', true );
+    $wa_text           = get_post_meta( $post->ID, '_produk_whatsapp_text', true );
+    $rating            = get_post_meta( $post->ID, '_produk_rating', true );
+    $review_count      = get_post_meta( $post->ID, '_produk_review_count', true );
+
+    // Normalisasi nilai kosong yang sebelumnya tersimpan sebagai 0 akibat intval('')
+    if ( '0' === (string) $harga || 0 === $harga ) {
+        $harga = '';
+    }
+    if ( '0' === (string) $harga_diskon || 0 === $harga_diskon ) {
+        $harga_diskon = '';
+    }
+    if ( '0' === (string) $review_count || 0 === $review_count ) {
+        $review_count = '';
+    }
+    if ( '0' === (string) $jumlah_stok && 'habis' !== $stok ) {
+        $jumlah_stok = '';
+    }
+
+    // Default Label Khusus: "Tanpa Label" jika teks label kosong
+    if ( '' === $label_khusus ) {
+        $label_khusus_icon = '';
+    } elseif ( '' === $label_khusus_icon ) {
+        $label_khusus_icon = 'dashicons-star-filled';
+    }
 
     $gallery_ids    = get_post_meta( $post->ID, '_produk_gallery', true );
     $video_url      = get_post_meta( $post->ID, '_produk_video', true );
@@ -127,7 +148,14 @@ function tokoku_produk_meta_box_callback( $post ) {
         .tokoku-meta-icon {
             position: absolute;
             left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
             color: #949494;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            z-index: 2;
         }
         .tokoku-meta-field input[type="text"],
         .tokoku-meta-field input[type="number"],
@@ -136,18 +164,58 @@ function tokoku_produk_meta_box_callback( $post ) {
         .tokoku-meta-field textarea {
             box-sizing: border-box;
             width: 100%;
-            padding: 8px 10px 8px 35px;
+            min-height: 38px;
+            padding: 7px 12px 7px 36px;
             border: 1px solid #dcdcde;
-            border-radius: 4px;
+            border-radius: 6px;
+            font-size: 13px;
+            line-height: 1.4;
+            background-color: #fff;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+        .tokoku-meta-field input[type="text"]:focus,
+        .tokoku-meta-field input[type="number"]:focus,
+        .tokoku-meta-field input[type="url"]:focus,
+        .tokoku-meta-field select:focus,
+        .tokoku-meta-field textarea:focus {
+            border-color: #2271b1;
+            box-shadow: 0 0 0 1px #2271b1;
+            outline: none;
         }
         .tokoku-meta-field textarea {
-            padding-left: 10px;
+            padding-left: 12px;
             min-height: 80px;
         }
         .tokoku-meta-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 20px;
+        }
+        @media (max-width: 782px) {
+            .tokoku-tabs-container {
+                flex-direction: column;
+            }
+            .tokoku-tabs-nav {
+                width: 100%;
+                display: flex;
+                overflow-x: auto;
+                border-right: none;
+                border-bottom: 1px solid #dcdcde;
+            }
+            .tokoku-tab-item {
+                white-space: nowrap;
+                border-bottom: none;
+                border-right: 1px solid #dcdcde;
+            }
+            .tokoku-tab-item.active {
+                border-right: 1px solid #dcdcde;
+                border-bottom: 3px solid #2271b1;
+                margin-right: 0;
+            }
+            .tokoku-meta-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
         }
         .tokoku-gallery-grid {
             display: flex;
@@ -211,17 +279,42 @@ function tokoku_produk_meta_box_callback( $post ) {
             transform: translateY(-1px);
             box-shadow: 0 4px 10px rgba(0, 123, 255, 0.25) !important;
         }
-        /* Colorful Special Label Styling */
+        /* Special Label Styling (Neutral when "Tanpa Label", Highlighted when active) */
+        .special-label-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        #tokoku_label_khusus_icon {
+            padding-left: 10px !important;
+            width: 100%;
+            border-radius: 6px;
+            border: 1px solid #dcdcde;
+            font-weight: 600;
+            color: #3c434a;
+            background-color: #f8fafc;
+        }
         #tokoku_label_khusus {
+            padding-left: 36px !important;
+            font-weight: 600;
+        }
+        .special-label-field.has-active-label #tokoku_label_khusus_icon {
+            border: 1.5px solid #f59e0b !important;
+            background-color: #fffbeb !important;
+            color: #92400e !important;
+        }
+        .special-label-field.has-active-label #tokoku_label_khusus {
             background-color: #fff9eb !important;
-            border: 2px solid #ffa000 !important;
+            border: 1.5px solid #ffa000 !important;
             color: #7a5100 !important;
-            font-weight: 800 !important;
-            padding-left: 35px !important;
+            font-weight: 700 !important;
         }
         .special-label-field .tokoku-meta-icon {
-            color: #ffa000 !important;
+            color: #94a3b8;
             z-index: 5;
+        }
+        .special-label-field.has-active-label .tokoku-meta-icon {
+            color: #ffa000 !important;
         }
     </style>
 
@@ -285,8 +378,8 @@ function tokoku_produk_meta_box_callback( $post ) {
                     <div class="tokoku-meta-field">
                         <label for="tokoku_sku"><?php _e( 'Kode Produk / SKU', 'tokoku' ); ?></label>
                         <div class="tokoku-meta-input-wrapper">
-                            <span class="tokoku-meta-icon"><span class="dashicons dashicons-barcode"></span></span>
-                            <input type="text" id="tokoku_sku" name="_produk_sku" value="<?php echo esc_attr( $sku ); ?>">
+                            <span class="tokoku-meta-icon"><span class="dashicons dashicons-nametag"></span></span>
+                            <input type="text" id="tokoku_sku" name="_produk_sku" value="<?php echo esc_attr( $sku ); ?>" placeholder="Contoh: PLK-001">
                         </div>
                     </div>
                 </div>
@@ -315,14 +408,16 @@ function tokoku_produk_meta_box_callback( $post ) {
                         <label for="tokoku_berat"><?php _e( 'Berat Produk', 'tokoku' ); ?></label>
                         <div class="tokoku-meta-input-wrapper">
                             <span class="tokoku-meta-icon"><span class="dashicons dashicons-performance"></span></span>
-                            <input type="text" id="tokoku_berat" name="_produk_berat" value="<?php echo esc_attr( $berat ); ?>">
+                            <input type="text" id="tokoku_berat" name="_produk_berat" value="<?php echo esc_attr( $berat ); ?>" placeholder="Contoh: 500 gram">
                         </div>
                     </div>
-                    <div class="tokoku-meta-field special-label-field">
-                        <label for="tokoku_label_khusus"><?php _e( 'Label Khusus', 'tokoku' ); ?></label>
-                        <div style="display: flex; gap: 10px;">
-                            <div class="tokoku-meta-input-wrapper" style="flex: 0 0 140px;">
-                                <select name="_produk_label_khusus_icon" style="padding-left: 10px; width: 100%; border-radius: 4px; border: 2px solid #ffa000;">
+                    <?php $has_active_label = ( '' !== $label_khusus && '' !== $label_khusus_icon ); ?>
+                    <div class="tokoku-meta-field special-label-field <?php echo $has_active_label ? 'has-active-label' : ''; ?>" id="tokoku-special-label-field">
+                        <label for="tokoku_label_khusus_icon"><?php _e( 'Label Khusus', 'tokoku' ); ?></label>
+                        <div class="special-label-row">
+                            <div class="tokoku-meta-input-wrapper" style="flex: 0 0 155px;">
+                                <select id="tokoku_label_khusus_icon" name="_produk_label_khusus_icon">
+                                    <option value="" <?php selected( $label_khusus_icon, '' ); ?>><?php _e( 'Tanpa Label', 'tokoku' ); ?></option>
                                     <option value="dashicons-star-filled" <?php selected( $label_khusus_icon, 'dashicons-star-filled' ); ?>>⭐ Bintang</option>
                                     <option value="dashicons-heart" <?php selected( $label_khusus_icon, 'dashicons-heart' ); ?>>❤️ Hati</option>
                                     <option value="dashicons-awards" <?php selected( $label_khusus_icon, 'dashicons-awards' ); ?>>🏆 Penghargaan</option>
@@ -336,20 +431,12 @@ function tokoku_produk_meta_box_callback( $post ) {
                                 </select>
                             </div>
                             <div class="tokoku-meta-input-wrapper" style="flex: 1;">
-                                <?php $preview_icon = $label_khusus_icon ? esc_attr( $label_khusus_icon ) : 'dashicons-star-filled'; ?>
+                                <?php $preview_icon = $has_active_label ? esc_attr( $label_khusus_icon ) : 'dashicons-tag'; ?>
                                 <span class="tokoku-meta-icon"><span class="dashicons <?php echo $preview_icon; ?>" id="tokoku-label-icon-preview"></span></span>
-                                <input type="text" id="tokoku_label_khusus" name="_produk_label_khusus" value="<?php echo esc_attr( $label_khusus ); ?>" placeholder="Contoh: Terlaris!">
+                                <input type="text" id="tokoku_label_khusus" name="_produk_label_khusus" value="<?php echo esc_attr( $label_khusus ); ?>" placeholder="<?php esc_attr_e( 'Tanpa Label (Ketik misal: Terlaris!)', 'tokoku' ); ?>">
                             </div>
                         </div>
                     </div>
-                    
-                    <script>
-                    jQuery(document).ready(function($) {
-                        $('select[name="_produk_label_khusus_icon"]').on('change', function() {
-                            $('#tokoku-label-icon-preview').attr('class', 'dashicons ' + $(this).val());
-                        });
-                    });
-                    </script>
                 </div>
                 <div class="tokoku-meta-field">
                     <label for="tokoku_catatan"><?php _e( 'Catatan', 'tokoku' ); ?></label>
@@ -485,44 +572,102 @@ function tokoku_produk_meta_box_callback( $post ) {
 
     <script>
     jQuery(document).ready(function($) {
+        // Navigasi Tab Detail Produk
         $('.tokoku-tab-item').on('click', function() {
             var tabId = $(this).data('tab');
             $('.tokoku-tab-item').removeClass('active');
             $('.tokoku-tab-panel').removeClass('active');
             $(this).addClass('active');
             $('#' + tabId).addClass('active');
+
+            if (tabId === 'tab-detail' && typeof tinyMCE !== 'undefined') {
+                setTimeout(function() {
+                    var ed = tinyMCE.get('tokokucatatan');
+                    if (ed && ed.theme && ed.theme.resizeTo) {
+                        ed.theme.resizeTo('100%', 160);
+                    }
+                }, 60);
+            }
         });
 
+        // Sinkronisasi Label Khusus ("Tanpa Label" sebagai Default)
+        var $labelSelect = $('#tokoku_label_khusus_icon');
+        var $labelInput  = $('#tokoku_label_khusus');
+        var $labelField  = $('#tokoku-special-label-field');
+        var $labelIcon   = $('#tokoku-label-icon-preview');
+
+        function syncSpecialLabelState(source) {
+            var iconVal = $labelSelect.val() || '';
+            var textVal = $.trim($labelInput.val() || '');
+
+            if (source === 'select') {
+                if (iconVal === '') {
+                    // Jika memilih "Tanpa Label", kosongkan teks label
+                    $labelInput.val('');
+                    textVal = '';
+                } else if (textVal === '') {
+                    $labelInput.trigger('focus');
+                }
+            } else if (source === 'input') {
+                if (textVal !== '' && iconVal === '') {
+                    iconVal = 'dashicons-star-filled';
+                    $labelSelect.val(iconVal);
+                } else if (textVal === '' && iconVal !== '') {
+                    iconVal = '';
+                    $labelSelect.val('');
+                }
+            }
+
+            var isActive = (iconVal !== '' && textVal !== '');
+            $labelField.toggleClass('has-active-label', isActive || iconVal !== '');
+            $labelIcon.attr('class', 'dashicons ' + (iconVal !== '' ? iconVal : 'dashicons-tag'));
+        }
+
+        $labelSelect.on('change', function() {
+            syncSpecialLabelState('select');
+        });
+
+        $labelInput.on('input', function() {
+            syncSpecialLabelState('input');
+        });
+
+        // Galeri Produk Media Uploader
         var frame;
         $('#tokoku-add-gallery-btn').on('click', function(e) {
             e.preventDefault();
+            if (typeof wp === 'undefined' || !wp.media) {
+                return;
+            }
             if (frame) { frame.open(); return; }
             frame = wp.media({
-                title: '<?php _e( 'Pilih Gambar Galeri', 'tokoku' ); ?>',
+                title: '<?php echo esc_js( __( 'Pilih Gambar Galeri', 'tokoku' ) ); ?>',
                 multiple: true,
                 library: { type: 'image' }
             });
             frame.on('select', function() {
                 var selection = frame.state().get('selection');
                 var currentIds = $('#tokoku_gallery_ids').val();
-                var ids = currentIds ? currentIds.split(',') : [];
+                var ids = currentIds ? currentIds.split(',').filter(Boolean) : [];
                 selection.each(function(attachment) {
                     attachment = attachment.toJSON();
-                    ids.push(attachment.id);
-                    var thumb = attachment.sizes.thumbnail ? attachment.sizes.thumbnail.url : attachment.url;
-                    var html = '<div class="tokoku-gallery-item">';
-                    html += '<img src="' + thumb + '">';
-                    html += '<button type="button" class="tokoku-remove-gallery-img" data-id="' + attachment.id + '">&times;</button>';
-                    html += '</div>';
-                    $('#tokoku-gallery-images').append(html);
+                    var idStr = String(attachment.id);
+                    if (ids.indexOf(idStr) === -1) {
+                        ids.push(idStr);
+                        var thumb = (attachment.sizes && attachment.sizes.thumbnail) ? attachment.sizes.thumbnail.url : attachment.url;
+                        var html = '<div class="tokoku-gallery-item">';
+                        html += '<img src="' + thumb + '">';
+                        html += '<button type="button" class="tokoku-remove-gallery-img" data-id="' + attachment.id + '">&times;</button>';
+                        html += '</div>';
+                        $('#tokoku-gallery-images').append(html);
+                    }
                 });
                 $('#tokoku_gallery_ids').val(ids.join(','));
             });
             frame.open();
         });
         $(document).on('click', '.tokoku-remove-gallery-img', function() {
-            var removeId = $(this).data('id').toString();
-            var currentIds = $('#tokoku_gallery_ids').val().split(',');
+            var removeId = String($(this).data('id'));
+            var currentIds = ($('#tokoku_gallery_ids').val() || '').split(',').filter(Boolean);
             currentIds = currentIds.filter(function(id) { return id !== removeId; });
             $('#tokoku_gallery_ids').val(currentIds.join(','));
             $(this).closest('.tokoku-gallery-item').remove();
@@ -557,22 +702,16 @@ function tokoku_save_produk_meta( $post_id ) {
         return;
     }
 
-    // 4. Daftar Field dan Fungsi Sanitasinya
-    // Ini sangat penting untuk mencegah XSS. Setiap tipe data memiliki cara sanitasi berbeda.
+    // 4. Daftar Field Teks/URL dan Fungsi Sanitasinya
     $fields = array(
-        '_produk_harga'          => 'intval',
-        '_produk_harga_diskon'   => 'intval',
-        '_produk_sku'            => 'sanitize_text_field',
-        '_produk_berat'          => 'sanitize_text_field',
-        '_produk_stok'           => 'sanitize_text_field',
-        '_produk_whatsapp_text'  => 'sanitize_textarea_field',
-        '_produk_multi_pilihan'  => 'sanitize_textarea_field',
-        '_produk_multi_harga'    => 'sanitize_textarea_field',
-        '_produk_pilihan_warna'  => 'sanitize_text_field',
-        '_produk_catatan'        => 'wp_kses_post',
-        '_produk_jumlah_stok'    => 'intval',
-        '_produk_label_khusus'   => 'sanitize_text_field',
-        '_produk_label_khusus_icon' => 'sanitize_text_field',
+        '_produk_sku'                   => 'sanitize_text_field',
+        '_produk_berat'                 => 'sanitize_text_field',
+        '_produk_stok'                  => 'sanitize_text_field',
+        '_produk_whatsapp_text'         => 'sanitize_textarea_field',
+        '_produk_multi_pilihan'         => 'sanitize_textarea_field',
+        '_produk_multi_harga'           => 'sanitize_textarea_field',
+        '_produk_pilihan_warna'         => 'sanitize_text_field',
+        '_produk_catatan'               => 'wp_kses_post',
         '_produk_video'                 => 'esc_url_raw',
         '_produk_marketplace_shopee'    => 'esc_url_raw',
         '_produk_marketplace_tokopedia' => 'esc_url_raw',
@@ -582,13 +721,42 @@ function tokoku_save_produk_meta( $post_id ) {
         '_produk_marketplace_blibli'    => 'esc_url_raw',
         '_produk_marketplace_lainnya'   => 'esc_url_raw',
         '_produk_rating'                => 'sanitize_text_field',
-        '_produk_review_count'           => 'intval',
     );
 
     foreach ( $fields as $key => $sanitize_fn ) {
         if ( isset( $_POST[ $key ] ) ) {
-            $value = call_user_func( $sanitize_fn, $_POST[ $key ] );
+            $value = call_user_func( $sanitize_fn, wp_unslash( $_POST[ $key ] ) );
             update_post_meta( $post_id, $key, $value );
+        }
+    }
+
+    // Field Angka Opsional (Simpan string kosong '' jika dikosongkan agar tidak menjadi 0)
+    $positive_int_fields = array( '_produk_harga', '_produk_harga_diskon', '_produk_review_count' );
+    foreach ( $positive_int_fields as $int_key ) {
+        if ( isset( $_POST[ $int_key ] ) ) {
+            $raw_val = trim( (string) wp_unslash( $_POST[ $int_key ] ) );
+            $int_val = ( '' !== $raw_val && intval( $raw_val ) > 0 ) ? intval( $raw_val ) : '';
+            update_post_meta( $post_id, $int_key, $int_val );
+        }
+    }
+
+    if ( isset( $_POST['_produk_jumlah_stok'] ) ) {
+        $raw_stok = trim( (string) wp_unslash( $_POST['_produk_jumlah_stok'] ) );
+        $val_stok = ( '' !== $raw_stok && is_numeric( $raw_stok ) ) ? max( 0, intval( $raw_stok ) ) : '';
+        update_post_meta( $post_id, '_produk_jumlah_stok', $val_stok );
+    }
+
+    // Label Khusus: jika "Tanpa Label" dipilih atau teks label kosong, bersihkan keduanya
+    if ( isset( $_POST['_produk_label_khusus'] ) || isset( $_POST['_produk_label_khusus_icon'] ) ) {
+        $lbl_text = isset( $_POST['_produk_label_khusus'] ) ? sanitize_text_field( wp_unslash( $_POST['_produk_label_khusus'] ) ) : '';
+        $lbl_icon = isset( $_POST['_produk_label_khusus_icon'] ) ? sanitize_text_field( wp_unslash( $_POST['_produk_label_khusus_icon'] ) ) : '';
+
+        if ( '' === $lbl_text || '' === $lbl_icon ) {
+            update_post_meta( $post_id, '_produk_label_khusus', '' );
+            update_post_meta( $post_id, '_produk_label_khusus_icon', '' );
+        } else {
+            update_post_meta( $post_id, '_produk_label_khusus', $lbl_text );
+            update_post_meta( $post_id, '_produk_label_khusus_icon', $lbl_icon );
         }
     }
 

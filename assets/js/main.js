@@ -44,7 +44,10 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    const savedTheme = localStorage.getItem('tokoku-theme');
+    let savedTheme = null;
+    try {
+        savedTheme = localStorage.getItem('tokoku-theme');
+    } catch (e) {}
     if (savedTheme) {
         applyTheme(savedTheme, false);
     } else if (html.classList.contains('theme-dark')) {
@@ -59,7 +62,9 @@ document.addEventListener('DOMContentLoaded', function() {
             const isDark = body.classList.contains('theme-dark') || html.classList.contains('theme-dark');
             const nextTheme = isDark ? 'light' : 'dark';
             applyTheme(nextTheme, true);
-            localStorage.setItem('tokoku-theme', nextTheme);
+            try {
+                localStorage.setItem('tokoku-theme', nextTheme);
+            } catch (e) {}
         });
     });
 
@@ -936,6 +941,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const faqItems = document.querySelectorAll('.faq-item');
         faqItems.forEach(item => {
             const question = item.querySelector('.faq-question');
+            if (!question) return;
             question.addEventListener('click', () => {
                 const isActive = item.classList.contains('active');
                 
@@ -967,7 +973,8 @@ document.addEventListener('DOMContentLoaded', function() {
     function updateThemeColor() {
         const meta = document.querySelector('meta[name="theme-color"]');
         if (meta) {
-            meta.setAttribute('content', body.classList.contains('theme-dark') ? '#0f172a' : '#ffffff');
+            const isDark = body.classList.contains('theme-dark') || html.classList.contains('theme-dark');
+            meta.setAttribute('content', isDark ? '#0b0f1a' : '#ffffff');
         }
     }
     updateThemeColor();
@@ -1401,7 +1408,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Bagikan file gambar produk langsung (via Web Share API file share)
     const btnShareImgDirect = document.getElementById('btn-share-img-direct');
-    if (btnShareImgDirect) {
+    if (btnShareImgDirect && shareModal) {
         btnShareImgDirect.addEventListener('click', async () => {
             const currentImg = shareModal.getAttribute('data-current-image');
             const currentTitle = shareModal.getAttribute('data-current-title') || document.title;
@@ -1442,7 +1449,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     const shareModalNativeBtn = document.getElementById('share-modal-native');
-    if (shareModalNativeBtn) {
+    if (shareModalNativeBtn && shareModal) {
         shareModalNativeBtn.addEventListener('click', () => {
             const title = shareModal.getAttribute('data-current-title') || document.title;
             const url   = shareModal.getAttribute('data-current-url') || window.location.href;

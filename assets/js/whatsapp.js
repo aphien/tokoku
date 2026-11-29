@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', function() {
         let productImgUrl = btn.dataset.productImage || '';
         if (!productImgUrl) {
             const cardImg = btn.closest('.product-card') ? (btn.closest('.product-card').querySelector('img') ? btn.closest('.product-card').querySelector('img').src : '') : '';
-            const singleImgEl = document.querySelector('.product-slide.active img, #main-product-image-wrap img, .product-gallery img');
+            const singleImgEl = document.querySelector('.product-slide.is-active img, .product-slide.active img, #main-product-image-wrap img, .product-gallery img');
             const singleImg = singleImgEl ? singleImgEl.src : '';
             productImgUrl = cardImg || singleImg || '';
         }

@@ -98,7 +98,7 @@ function tokoku_page_contact() {
     $agents = array();
     for ( $i = 1; $i <= 5; $i++ ) {
         $name = trim( (string) get_theme_mod( "tokoku_contact_name_{$i}", '' ) );
-        $num  = preg_replace( '/\D+/', '', (string) get_theme_mod( "tokoku_contact_wa_{$i}", '' ) );
+        $num  = tokoku_normalize_wa( get_theme_mod( "tokoku_contact_wa_{$i}", '' ) );
         $role = trim( (string) get_theme_mod( "tokoku_contact_role_{$i}", '' ) );
         if ( '' !== $name && '' !== $num ) {
             $agents[] = array( 

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tokoku-pwa-cache-v3.8.0';
+const CACHE_NAME = 'tokoku-pwa-cache-v3.9.5';
 const PRECACHE_ASSETS = [
     '/',
     '/wp-content/themes/tokoku/style.css',
@@ -42,13 +42,15 @@ self.addEventListener('fetch', event => {
         url.pathname.includes('/wp-admin') ||
         url.pathname.includes('/wp-login.php') ||
         url.pathname.includes('admin-ajax.php') ||
-        url.searchParams.has('preview')
+        url.searchParams.has('preview') ||
+        url.searchParams.has('tokoku_preview')
     ) {
         return;
     }
 
-    // 1. Navigation (HTML Pages) -> Network first, fallback to cache, then offline
-    if (request.mode === 'navigate') {
+    // 1. Navigation (HTML Pages) & CSS/JS Assets -> Network first, fallback to cache
+    const isCodeAsset = /\.(?:css|js)$/i.test(url.pathname);
+    if (request.mode === 'navigate' || isCodeAsset) {
         event.respondWith(
             fetch(request)
                 .then(response => {
@@ -58,12 +60,12 @@ self.addEventListener('fetch', event => {
                     }
                     return response;
                 })
-                .catch(() => caches.match(request).then(cached => cached || caches.match('/')))
+                .catch(() => caches.match(request).then(cached => cached || (request.mode === 'navigate' ? caches.match('/') : Response.error())))
         );
         return;
     }
 
-    // 2. Static Assets (CSS, JS, Fonts, Images) -> Cache first with network update (stale-while-revalidate)
+    // 2. Other Static Assets (Fonts, Images) -> Cache first with network update (stale-while-revalidate)
     event.respondWith(
         caches.match(request).then(cachedResponse => {
             const fetchPromise = fetch(request).then(networkResponse => {
@@ -72,7 +74,7 @@ self.addEventListener('fetch', event => {
                     caches.open(CACHE_NAME).then(cache => cache.put(request, responseToCache));
                 }
                 return networkResponse;
-            }).catch(() => {/* Ignore network fetch failures for assets */});
+            }).catch(() => cachedResponse || Response.error());
 
             return cachedResponse || fetchPromise;
         })

@@ -522,10 +522,16 @@ document.addEventListener('DOMContentLoaded', function() {
                     }
                 });
 
-                // Smoothly center the clicked tab in horizontal scroll on mobile/narrow viewports
+                // Smoothly center the clicked tab in horizontal scroll on mobile/narrow viewports without vertical page jump
                 const parentNav = this.closest('.product-tabs-nav');
                 if (parentNav && parentNav.scrollWidth > parentNav.clientWidth) {
-                    this.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                    const tabLeft = this.offsetLeft;
+                    const tabWidth = this.offsetWidth;
+                    const navWidth = parentNav.clientWidth;
+                    parentNav.scrollTo({
+                        left: tabLeft - (navWidth / 2) + (tabWidth / 2),
+                        behavior: 'smooth'
+                    });
                 }
             });
         });

@@ -791,26 +791,26 @@ get_header(); ?>
                 <?php wp_reset_postdata(); endif;
             endif; ?>
 
-        <?php endwhile; ?>
-
-        <!-- Mobile Sticky Order Bar (Appears when scrolling down) -->
-        <div id="product-sticky-bar" class="single-product-sticky-bar" aria-hidden="true">
-            <div class="sticky-bar-centered-wrap">
-                <button type="button" class="btn-sticky-order-elegant btn-whatsapp-order"
-                        data-product-id="<?php the_ID(); ?>"
-                        data-product-name="<?php the_title_attribute(); ?>"
-                        data-product-sku="<?php echo esc_attr( get_post_meta( get_the_ID(), '_produk_sku', true ) ); ?>"
-                        data-product-url="<?php the_permalink(); ?>"
-                        data-product-image="<?php echo esc_url( has_post_thumbnail() ? ( wp_get_attachment_image_url( get_post_thumbnail_id(), 'tokoku-product-large' ) ?: wp_get_attachment_image_url( get_post_thumbnail_id(), 'medium' ) ) : '' ); ?>"
-                        data-product-price="<?php echo esc_attr( $price_val ); ?>"
-                        aria-label="Pesan via WhatsApp">
-                    <span class="sticky-order-label">Pesan Sekarang via WhatsApp</span>
-                    <?php if ( $price_val && $price_val !== 'Tanyakan Harga' && $price_val !== 'Hubungi Kami' ) : ?>
-                        <span class="sticky-order-price-pill"><?php echo esc_html( $price_val ); ?></span>
-                    <?php endif; ?>
-                </button>
+            <!-- Mobile Sticky Order Bar (Appears when scrolling down) -->
+            <div id="product-sticky-bar" class="single-product-sticky-bar" aria-hidden="true">
+                <div class="sticky-bar-centered-wrap">
+                    <button type="button" class="btn-sticky-order-elegant btn-whatsapp-order"
+                            data-product-id="<?php the_ID(); ?>"
+                            data-product-name="<?php the_title_attribute(); ?>"
+                            data-product-sku="<?php echo esc_attr( get_post_meta( get_the_ID(), '_produk_sku', true ) ); ?>"
+                            data-product-url="<?php the_permalink(); ?>"
+                            data-product-image="<?php echo esc_url( $single_thumb_url ); ?>"
+                            data-product-price="<?php echo esc_attr( $price_val ); ?>"
+                            aria-label="Pesan via WhatsApp">
+                        <span class="sticky-order-label">Pesan Sekarang via WhatsApp</span>
+                        <?php if ( $price_val && $price_val !== 'Tanyakan Harga' && $price_val !== 'Hubungi Kami' ) : ?>
+                            <span class="sticky-order-price-pill"><?php echo esc_html( $price_val ); ?></span>
+                        <?php endif; ?>
+                    </button>
+                </div>
             </div>
-        </div>
+
+        <?php endwhile; ?>
 
     </div>
 </main>

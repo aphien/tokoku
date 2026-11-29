@@ -209,14 +209,17 @@ document.addEventListener('DOMContentLoaded', function() {
 
         if (products && products.length > 0) {
             if (mode === 'desktop') html += '<div class="search-section-header">PRODUK</div>';
+            const fallbackThumb = (typeof tokokuSearch !== 'undefined' && tokokuSearch.themeUrl) ? `${tokokuSearch.themeUrl}/assets/images/placeholder.svg` : '';
             
             products.forEach(product => {
                 let priceDisplay = product.price_html || '';
                 let skuDisplay = product.sku ? `<div class="item-sku" style="font-size: 0.8rem; color: var(--text2); margin-top: 2px;">SKU: ${product.sku}</div>` : '';
+                const thumbSrc = product.thumbnail || fallbackThumb;
+                const safeAlt = String(product.title || '').replace(/"/g, '&quot;');
                 html += `
                     <a href="${product.permalink}" class="search-product-item">
                         <div class="item-thumb">
-                            <img src="${product.thumbnail || ''}" alt="${product.title}" width="48" height="48" loading="lazy" decoding="async">
+                            <img src="${thumbSrc}" alt="${safeAlt}" width="48" height="48" loading="lazy" decoding="async">
                         </div>
                         <div class="item-info">
                             <div class="item-title">${product.title}</div>

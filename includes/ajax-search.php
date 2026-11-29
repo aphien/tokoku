@@ -79,12 +79,13 @@ function tokoku_ajax_search() {
         
         while ( $query->have_posts() ) {
             $query->the_post();
+            $thumb_url = get_the_post_thumbnail_url( get_the_ID(), 'thumbnail' );
             
             $products[] = array(
                 'id'         => get_the_ID(),
                 'title'      => get_the_title(),
                 'permalink'  => get_the_permalink(),
-                'thumbnail'  => get_the_post_thumbnail_url( get_the_ID(), 'thumbnail' ),
+                'thumbnail'  => $thumb_url ? $thumb_url : ( TOKOKU_URI . '/assets/images/placeholder.svg' ),
                 'sku'        => get_post_meta( get_the_ID(), '_produk_sku', true ),
                 'price_html' => ( $show_price === 'yes' ) ? tokoku_get_harga( get_the_ID() ) : '',
             );

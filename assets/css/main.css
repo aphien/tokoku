@@ -7165,8 +7165,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar {
     flex-shrink: 0;
 }
 
-[data-theme="dark"] .tokoku-toast,
-.theme-dark .tokoku-toast {
+:is(.theme-dark, html.theme-dark, body.theme-dark, [data-theme="dark"]) .tokoku-toast {
     background: #1e293b;
     border-color: rgba(255, 255, 255, 0.2);
 }
@@ -9539,34 +9538,34 @@ html::-webkit-scrollbar, body::-webkit-scrollbar {
         font-size: var(--fs-2xs) !important;
         line-height: var(--lh-tight) !important;
     }
+}
 
-    @media (max-width: 360px) {
-        .category-grid {
-            gap: 8px 4px !important;
-        }
-        .category-item {
-            min-height: 94px !important;
-            padding: 9px 3px 7px !important;
-            border-radius: 14px !important;
-        }
-        .category-icon {
-            width: 53px !important;
-            height: 53px !important;
-            border-radius: 16px !important;
-        }
-        .category-icon svg {
-            width: 26px !important;
-            height: 26px !important;
-        }
-        .category-icon img,
-        .category-icon .category-icon-img,
-        .category-icon .pill-icon-img {
-            width: 30px !important;
-            height: 30px !important;
-        }
-        .category-name {
-            font-size: var(--fs-2xs) !important;
-        }
+@media (max-width: 360px) {
+    .category-grid {
+        gap: 8px 4px !important;
+    }
+    .category-item {
+        min-height: 94px !important;
+        padding: 9px 3px 7px !important;
+        border-radius: 14px !important;
+    }
+    .category-icon {
+        width: 53px !important;
+        height: 53px !important;
+        border-radius: 16px !important;
+    }
+    .category-icon svg {
+        width: 26px !important;
+        height: 26px !important;
+    }
+    .category-icon img,
+    .category-icon .category-icon-img,
+    .category-icon .pill-icon-img {
+        width: 30px !important;
+        height: 30px !important;
+    }
+    .category-name {
+        font-size: var(--fs-2xs) !important;
     }
 }
 

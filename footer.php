@@ -9,7 +9,7 @@
                         if ( has_custom_logo() ) {
                             the_custom_logo();
                         } else {
-                            echo '<h2 class="footer-site-title">' . get_bloginfo('name') . '</h2>';
+                            echo '<h2 class="footer-site-title">' . esc_html( get_bloginfo( 'name' ) ) . '</h2>';
                         }
                         ?>
                     </div>

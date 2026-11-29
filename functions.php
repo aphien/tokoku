@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 
-define( 'TOKOKU_VERSION', '3.9.4' );
+define( 'TOKOKU_VERSION', '3.9.5' );
 define( 'TOKOKU_DIR', get_template_directory() );
 define( 'TOKOKU_URI', get_template_directory_uri() );
 
@@ -188,7 +188,7 @@ add_filter( 'style_loader_tag', 'tokoku_async_styles', 10, 4 );
  */
 function tokoku_defer_scripts( $tag, $handle, $src ) {
     if ( is_admin() ) return $tag;
-    $defer_handles = array( 'tokoku-main-js', 'tokoku-search-js', 'tokoku-whatsapp-js', 'tokoku-single-product-js' );
+    $defer_handles = array( 'tokoku-main-js', 'tokoku-search-js', 'tokoku-whatsapp-js', 'tokoku-single-product-js', 'tokoku-pages-js' );
     if ( in_array( $handle, $defer_handles, true ) ) {
         if ( false === strpos( $tag, ' defer' ) ) {
             return str_replace( ' src=', ' defer src=', $tag );
@@ -515,34 +515,6 @@ function tokoku_typography_css() {
                 border-radius: 50px !important;
             }
 
-            @media (max-width: 480px) {
-                .product-card__title,
-                .product-card__title a {
-                    font-size: clamp(0.86rem, 0.82rem + 0.12vw, 0.92rem) !important;
-                }
-
-                .btn-view-all {
-                    min-height: 43.5px !important;
-                    padding: 11px 22px !important;
-                    font-size: 0.85rem !important;
-                    max-width: 275px !important;
-                }
-
-                .btn-whatsapp-order {
-                    min-height: 36px !important;
-                    padding: 6.5px 10px !important;
-                    font-size: 0.741rem !important;
-                }
-
-                .btn-sticky-order-elegant.btn-whatsapp-order {
-                    min-height: 44px !important;
-                    height: 44px !important;
-                    padding: 0 14px !important;
-                    font-size: calc(var(--fs-sm) * 1.029) !important;
-                    border-radius: 50px !important;
-                }
-            }
-
             /* Mobile Body Clearance: Menjaga jarak pas di atas fixed bottom nav (64px) tanpa rongga berlebih */
             body {
                 padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important;
@@ -683,25 +655,51 @@ function tokoku_typography_css() {
                 border-radius: 0 !important;
                 padding: 0 2px !important;
             }
+        }
 
-            @media (max-width: 480px) {
-                .pagination .nav-links,
-                .navigation.pagination .nav-links {
-                    gap: 4px !important;
-                    padding: 5px 8px !important;
-                }
+        @media (max-width: 480px) {
+            .product-card__title,
+            .product-card__title a {
+                font-size: clamp(0.86rem, 0.82rem + 0.12vw, 0.92rem) !important;
+            }
 
-                .pagination .page-numbers,
-                .navigation.pagination .page-numbers,
-                .pagination .prev.page-numbers,
-                .pagination .next.page-numbers,
-                .navigation.pagination .prev.page-numbers,
-                .navigation.pagination .next.page-numbers {
-                    min-width: 36px !important;
-                    width: 36px !important;
-                    height: 36px !important;
-                    font-size: 13px !important;
-                }
+            .btn-view-all {
+                min-height: 43.5px !important;
+                padding: 11px 22px !important;
+                font-size: 0.85rem !important;
+                max-width: 275px !important;
+            }
+
+            .btn-whatsapp-order {
+                min-height: 36px !important;
+                padding: 6.5px 10px !important;
+                font-size: 0.741rem !important;
+            }
+
+            .btn-sticky-order-elegant.btn-whatsapp-order {
+                min-height: 44px !important;
+                height: 44px !important;
+                padding: 0 14px !important;
+                font-size: calc(var(--fs-sm) * 1.029) !important;
+                border-radius: 50px !important;
+            }
+
+            .pagination .nav-links,
+            .navigation.pagination .nav-links {
+                gap: 4px !important;
+                padding: 5px 8px !important;
+            }
+
+            .pagination .page-numbers,
+            .navigation.pagination .page-numbers,
+            .pagination .prev.page-numbers,
+            .pagination .next.page-numbers,
+            .navigation.pagination .prev.page-numbers,
+            .navigation.pagination .next.page-numbers {
+                min-width: 36px !important;
+                width: 36px !important;
+                height: 36px !important;
+                font-size: 13px !important;
             }
         }
 
@@ -1011,15 +1009,8 @@ add_filter( 'excerpt_length', function( $l ) { return is_admin() ? $l : 20; } );
 add_filter( 'excerpt_more', function() { return '&hellip;'; } );
 
 // Disable Gutenberg Editor
-add_filter('use_block_editor_for_post', '__return_false', 10);
-add_filter('use_block_editor_for_post_type', '__return_false', 10);
-
-// Disable Gutenberg Styles
-add_action( 'wp_enqueue_scripts', function() {
-    wp_dequeue_style( 'wp-block-library' );
-    wp_dequeue_style( 'wp-block-library-theme' );
-    wp_dequeue_style( 'wc-block-style' );
-}, 100 );
+add_filter( 'use_block_editor_for_post', '__return_false', 10 );
+add_filter( 'use_block_editor_for_post_type', '__return_false', 10 );
 
 
 /**
@@ -1073,7 +1064,7 @@ remove_action( 'wp_head', 'wp_generator' );
 add_filter( 'the_generator', '__return_empty_string' );
 
 function tokoku_remove_wp_version_strings( $src ) {
-    if ( strpos( $src, 'ver=' . get_bloginfo( 'version' ) ) ) {
+    if ( false !== strpos( $src, 'ver=' . get_bloginfo( 'version' ) ) ) {
         $src = remove_query_arg( 'ver', $src );
     }
     return $src;
@@ -1455,12 +1446,13 @@ add_action( 'wp_head', function() {
                     }
 
                     if (e.data.action === 'tokoku_set_theme') {
-                        if (e.data.theme === 'dark') {
-                            document.documentElement.classList.add('theme-dark');
-                            document.documentElement.classList.remove('theme-light');
-                        } else {
-                            document.documentElement.classList.add('theme-light');
-                            document.documentElement.classList.remove('theme-dark');
+                        var isDark = (e.data.theme === 'dark');
+                        document.documentElement.classList.toggle('theme-dark', isDark);
+                        document.documentElement.classList.toggle('theme-light', !isDark);
+                        document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+                        if (document.body) {
+                            document.body.classList.toggle('theme-dark', isDark);
+                            document.body.classList.toggle('theme-light', !isDark);
                         }
                     }
                 });
