@@ -24,26 +24,68 @@ function tokoku_admin_menu() {
 
     $hook = add_menu_page( $page_title, $menu_title, $capability, $menu_slug, $callback, $icon_url, $position );
     
-    // Sub-menu Navigasi Cepat di Dasbor Admin WordPress (14 Panel Terstruktur)
+    // Sub-menu Navigasi Inti di Dasbor Admin WordPress (Ringkas & Terstruktur, 14 Panel lengkap tersedia di dalam halaman pengaturan)
     add_submenu_page( $menu_slug, __( 'Pengaturan Umum', 'tokoku' ), __( 'Pengaturan Umum', 'tokoku' ), $capability, 'tokoku-settings', $callback );
-    add_submenu_page( $menu_slug, __( 'WhatsApp & CS', 'tokoku' ), __( 'WhatsApp & CS', 'tokoku' ), $capability, 'tokoku-settings&tab=tab-whatsapp', $callback );
     add_submenu_page( $menu_slug, __( 'Warna & Tampilan', 'tokoku' ), __( 'Warna & Tampilan', 'tokoku' ), $capability, 'tokoku-settings&tab=tab-appearance', $callback );
-    add_submenu_page( $menu_slug, __( 'Template Tentang Kami', 'tokoku' ), __( 'Tentang Kami', 'tokoku' ), $capability, 'tokoku-settings&tab=tab-page-about', $callback );
-    add_submenu_page( $menu_slug, __( 'Template Kontak & Workshop', 'tokoku' ), __( 'Kontak Kami', 'tokoku' ), $capability, 'tokoku-settings&tab=tab-contact', $callback );
+    add_submenu_page( $menu_slug, __( 'WhatsApp & CS', 'tokoku' ), __( 'WhatsApp & CS', 'tokoku' ), $capability, 'tokoku-settings&tab=tab-whatsapp', $callback );
     add_submenu_page( $menu_slug, __( 'Halaman Produk', 'tokoku' ), __( 'Halaman Produk', 'tokoku' ), $capability, 'tokoku-settings&tab=tab-single-product', $callback );
-    add_submenu_page( $menu_slug, __( 'Banner Slider', 'tokoku' ), __( 'Banner Slider', 'tokoku' ), $capability, 'tokoku-settings&tab=tab-slider', $callback );
-    add_submenu_page( $menu_slug, __( 'Ulasan & Klien', 'tokoku' ), __( 'Ulasan & Klien', 'tokoku' ), $capability, 'tokoku-settings&tab=tab-testimonials', $callback );
-    add_submenu_page( $menu_slug, __( 'Tanya Jawab (FAQ)', 'tokoku' ), __( 'Tanya Jawab (FAQ)', 'tokoku' ), $capability, 'tokoku-settings&tab=tab-faq', $callback );
+    add_submenu_page( $menu_slug, __( 'Tentang & Kontak', 'tokoku' ), __( 'Tentang & Kontak', 'tokoku' ), $capability, 'tokoku-settings&tab=tab-page-about', $callback );
+    add_submenu_page( $menu_slug, __( 'Banner & Ulasan', 'tokoku' ), __( 'Banner & Ulasan', 'tokoku' ), $capability, 'tokoku-settings&tab=tab-slider', $callback );
     add_submenu_page( $menu_slug, __( 'SEO & Metadata', 'tokoku' ), __( 'SEO & Metadata', 'tokoku' ), $capability, 'tokoku-settings&tab=tab-seo', $callback );
-    add_submenu_page( $menu_slug, __( 'Footer Website', 'tokoku' ), __( 'Footer Website', 'tokoku' ), $capability, 'tokoku-settings&tab=tab-footer', $callback );
-    add_submenu_page( $menu_slug, __( 'Media Sosial', 'tokoku' ), __( 'Media Sosial', 'tokoku' ), $capability, 'tokoku-settings&tab=tab-social', $callback );
     add_submenu_page( $menu_slug, __( 'Pembaruan Tema', 'tokoku' ), __( 'Pembaruan Tema', 'tokoku' ), $capability, 'tokoku-settings&tab=tab-update', $callback );
-    add_submenu_page( $menu_slug, __( 'Cadangan & Impor', 'tokoku' ), __( 'Cadangan & Impor', 'tokoku' ), $capability, 'tokoku-settings&tab=tab-import-export', $callback );
 
     // Enqueue scripts for our settings page
     add_action( 'admin_print_scripts-' . $hook, 'tokoku_admin_settings_assets' );
 }
 add_action( 'admin_menu', 'tokoku_admin_menu' );
+
+/**
+ * Styling Halus untuk Menu Sidebar Admin "Tokoku" di Seluruh Halaman Dasbor WP
+ */
+function tokoku_admin_sidebar_menu_styles() {
+    ?>
+    <style id="tokoku-admin-sidebar-style">
+        #adminmenu #toplevel_page_tokoku-settings > a.menu-top {
+            font-weight: 600;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        #adminmenu #toplevel_page_tokoku-settings .wp-menu-image:before {
+            color: #60a5fa;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+        #adminmenu #toplevel_page_tokoku-settings.wp-has-current-submenu > a.menu-top,
+        #adminmenu #toplevel_page_tokoku-settings.current > a.menu-top {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+            color: #ffffff !important;
+            box-shadow: inset 3px 0 0 #93c5fd;
+        }
+        #adminmenu #toplevel_page_tokoku-settings.wp-has-current-submenu .wp-menu-image:before,
+        #adminmenu #toplevel_page_tokoku-settings.current .wp-menu-image:before {
+            color: #ffffff !important;
+        }
+        #adminmenu #toplevel_page_tokoku-settings .wp-submenu a {
+            padding-top: 7px;
+            padding-bottom: 7px;
+            font-size: 12.5px;
+            border-radius: 6px;
+            margin: 1px 8px;
+            padding-left: 10px;
+            transition: background-color 0.18s ease, color 0.18s ease, padding-left 0.18s ease;
+        }
+        #adminmenu #toplevel_page_tokoku-settings .wp-submenu a:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #93c5fd;
+            padding-left: 13px;
+        }
+        #adminmenu #toplevel_page_tokoku-settings .wp-submenu li.current a {
+            background: rgba(37, 99, 235, 0.22);
+            color: #ffffff;
+            font-weight: 600;
+        }
+    </style>
+    <?php
+}
+add_action( 'admin_head', 'tokoku_admin_sidebar_menu_styles' );
 
 /**
  * Menyorot (highlight) submenu admin WordPress yang aktif sesuai parameter ?tab=...
@@ -55,9 +97,23 @@ function tokoku_admin_submenu_filter( $submenu_file ) {
     global $plugin_page;
     if ( 'tokoku-settings' === $plugin_page && ! empty( $_GET['tab'] ) ) {
         $tab = sanitize_key( $_GET['tab'] );
-        if ( 'tab-general' !== $tab ) {
-            return 'tokoku-settings&tab=' . $tab;
+        $tab_map = array(
+            'tab-appearance'     => 'tokoku-settings&tab=tab-appearance',
+            'tab-whatsapp'       => 'tokoku-settings&tab=tab-whatsapp',
+            'tab-single-product' => 'tokoku-settings&tab=tab-single-product',
+            'tab-page-about'     => 'tokoku-settings&tab=tab-page-about',
+            'tab-contact'        => 'tokoku-settings&tab=tab-page-about',
+            'tab-slider'         => 'tokoku-settings&tab=tab-slider',
+            'tab-testimonials'   => 'tokoku-settings&tab=tab-slider',
+            'tab-faq'            => 'tokoku-settings&tab=tab-slider',
+            'tab-seo'            => 'tokoku-settings&tab=tab-seo',
+            'tab-update'         => 'tokoku-settings&tab=tab-update',
+            'tab-import-export'  => 'tokoku-settings&tab=tab-update',
+        );
+        if ( isset( $tab_map[ $tab ] ) ) {
+            return $tab_map[ $tab ];
         }
+        return 'tokoku-settings';
     }
     return $submenu_file;
 }
@@ -2992,6 +3048,33 @@ function tokoku_settings_page_html() {
                             </div>
 
                             <div style="background: #f8fafc; padding: 20px; border-radius: 10px; border: 1px solid #e2e8f0; max-height: 420px; overflow-y: auto; line-height: 1.65; color: #334155; font-size: 0.92rem;">
+                                <h4 style="margin: 0 0 8px 0; color: #1e3a8a; font-size: 1.1rem; font-weight: 800;">
+                                    🚀 Rilis v4.0.0 — Redesain UI Kekinian &amp; Tipografi Fluid, Schema SEO @graph Google Indexing, Pembaruan Katalog/Tentang/Kontak, Dasbor Admin Hub &amp; Harmonisasi Gradasi Halus
+                                </h4>
+                                <p style="margin: 0 0 14px 0; color: #475569;">
+                                    Pembaruan mayor v4.0.0 menghadirkan transformasi tampilan dan teknis menyeluruh: pasangan tipografi modern <strong>Plus Jakarta Sans + Inter</strong> dengan skala responsif fluid untuk Web &amp; Mobile; arsitektur <strong>Unified <code>@graph</code> JSON-LD Schema SEO</strong> (<code>Organization/Store</code>, <code>WebSite</code> + <code>SearchAction</code>, <code>WebPage</code> kontekstual, <code>Product</code> lengkap dengan <code>shippingDetails</code> &amp; <code>hasMerchantReturnPolicy</code>, <code>ItemList</code> katalog, <code>BlogPosting</code>, <code>FAQPage</code>, optimasi <code>robots.txt</code> &amp; <code>wp-sitemap.xml</code>); redesain kekinian halaman <strong>Katalog Produk, Tentang Kami &amp; Kontak</strong>; penyempurnaan <strong>Menu Admin Sidebar</strong> (8 menu inti terstruktur) dan <strong>Widget TokoKu Store Hub</strong> di Dasbor WordPress; serta <strong>Engine Gradasi Satin Halus</strong> (bebas banding, 100% dinamis mengikuti warna Customizer, transisi hover mulus, dan kontras teks gradien optimal di Dark Mode).
+                                </p>
+
+                                <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 16px 0;">
+
+                                <h4 style="margin: 0 0 8px 0; color: #1e3a8a; font-size: 1.1rem; font-weight: 800;">
+                                    🚀 Rilis v3.9.5 — Perbaikan Menu Detail Produk Admin (Label Khusus Default Tanpa Label) &amp; Audit Kualitas Kode
+                                </h4>
+                                <p style="margin: 0 0 14px 0; color: #475569;">
+                                    Menjadikan opsi <strong>Tanpa Label</strong> sebagai default pada pengaturan Label Khusus di metabox Detail Produk Admin serta merapikan keamanan dan kualitas kode di seluruh template utama.
+                                </p>
+
+                                <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 16px 0;">
+
+                                <h4 style="margin: 0 0 8px 0; color: #1e3a8a; font-size: 1.1rem; font-weight: 800;">
+                                    🚀 Rilis v3.9.4 — Penyempurnaan Dark Mode Desktop &amp; Mobile Serta Kontras Tab Produk Mobile
+                                </h4>
+                                <p style="margin: 0 0 14px 0; color: #475569;">
+                                    Memperbaiki konsistensi tampilan Dark Mode di perangkat desktop maupun mobile serta memunculkan warna aktif yang tegas pada <code>.product-tabs-nav</code> saat Dark Mode mobile.
+                                </p>
+
+                                <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 16px 0;">
+
                                 <h4 style="margin: 0 0 8px 0; color: #1e3a8a; font-size: 1.1rem; font-weight: 800;">
                                     🚀 Rilis v3.9.3 — Peningkatan Skala Proporsional Ikon Kategori Produk (+20%) di Seluruh Breakpoint
                                 </h4>

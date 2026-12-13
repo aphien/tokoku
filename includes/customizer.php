@@ -369,16 +369,64 @@ if ( ! function_exists( 'tokoku_adjust_color_brightness' ) ) {
 }
 
 /**
+ * Helper function: Konversi warna hex ke string RGB "r, g, b"
+ */
+if ( ! function_exists( 'tokoku_hex_to_rgb_string' ) ) {
+    function tokoku_hex_to_rgb_string( $hex, $fallback = '0, 123, 255' ) {
+        $clean = ltrim( (string) $hex, '#' );
+        if ( strlen( $clean ) === 3 ) {
+            $clean = $clean[0] . $clean[0] . $clean[1] . $clean[1] . $clean[2] . $clean[2];
+        }
+        if ( strlen( $clean ) !== 6 || ! ctype_xdigit( $clean ) ) {
+            return $fallback;
+        }
+        $r = hexdec( substr( $clean, 0, 2 ) );
+        $g = hexdec( substr( $clean, 2, 2 ) );
+        $b = hexdec( substr( $clean, 4, 2 ) );
+        return "{$r}, {$g}, {$b}";
+    }
+}
+
+/**
+ * Helper function: Campur dua warna hex dengan rasio 0.0 - 1.0 untuk transisi gradasi halus
+ */
+if ( ! function_exists( 'tokoku_mix_hex_colors' ) ) {
+    function tokoku_mix_hex_colors( $hex1, $hex2, $weight = 0.5 ) {
+        $c1 = ltrim( (string) $hex1, '#' );
+        $c2 = ltrim( (string) $hex2, '#' );
+        if ( strlen( $c1 ) === 3 ) {
+            $c1 = $c1[0] . $c1[0] . $c1[1] . $c1[1] . $c1[2] . $c1[2];
+        }
+        if ( strlen( $c2 ) === 3 ) {
+            $c2 = $c2[0] . $c2[0] . $c2[1] . $c2[1] . $c2[2] . $c2[2];
+        }
+        if ( strlen( $c1 ) !== 6 || strlen( $c2 ) !== 6 || ! ctype_xdigit( $c1 ) || ! ctype_xdigit( $c2 ) ) {
+            return $hex1;
+        }
+        $w = max( 0.0, min( 1.0, (float) $weight ) );
+        $r = (int) round( hexdec( substr( $c1, 0, 2 ) ) * ( 1 - $w ) + hexdec( substr( $c2, 0, 2 ) ) * $w );
+        $g = (int) round( hexdec( substr( $c1, 2, 2 ) ) * ( 1 - $w ) + hexdec( substr( $c2, 2, 2 ) ) * $w );
+        $b = (int) round( hexdec( substr( $c1, 4, 2 ) ) * ( 1 - $w ) + hexdec( substr( $c2, 4, 2 ) ) * $w );
+        return '#' . sprintf( '%02x%02x%02x', $r, $g, $b );
+    }
+}
+
+/**
  * Menghasilkan CSS Kustom dari Pengaturan Customizer
  * Mengambil nilai warna dari customizer dan mencetaknya sebagai variabel CSS root (--primary, dll)
- * serta mengaplikasikan efek gradiasi elegan pada seluruh tombol situs.
+ * serta mengaplikasikan efek gradiasi halus dan dinamis pada seluruh elemen situs.
  */
 function tokoku_customizer_css() {
     $primary   = get_theme_mod( 'tokoku_primary_color', '#007bff' );
     $secondary = get_theme_mod( 'tokoku_secondary_color', '#0056b3' );
     $accent    = get_theme_mod( 'tokoku_accent_color', '#6c5ce7' );
     
-    $primary_hover = tokoku_adjust_color_brightness( $primary, 18 );
+    // Stop warna satin halus agar transisi gradasi bebas banding & tetap selaras dengan warna pilihan admin
+    $primary_light       = tokoku_mix_hex_colors( $primary, '#ffffff', 0.18 );
+    $primary_mid         = tokoku_mix_hex_colors( $primary, $secondary, 0.48 );
+    $primary_hover       = tokoku_mix_hex_colors( $primary, '#ffffff', 0.24 );
+    $text_grad_dark_from = tokoku_mix_hex_colors( $primary, '#ffffff', 0.42 );
+    $text_grad_dark_to   = tokoku_mix_hex_colors( $secondary, '#ffffff', 0.34 );
     
     // Additional Colors from Admin Page
     $header_bg   = get_theme_mod( 'tokoku_header_bg', '#ffffff' );
@@ -395,14 +443,16 @@ function tokoku_customizer_css() {
     $dark_text  = get_theme_mod( 'tokoku_dark_text', '#f1f5f9' );
     
     // Convert hex to RGB for rgba usage
-    $clean_primary = ltrim( $primary, '#' );
-    if ( strlen( $clean_primary ) === 3 ) {
-        $clean_primary = $clean_primary[0] . $clean_primary[0] . $clean_primary[1] . $clean_primary[1] . $clean_primary[2] . $clean_primary[2];
-    }
-    $r_p = hexdec( substr( $clean_primary, 0, 2 ) );
-    $g_p = hexdec( substr( $clean_primary, 2, 2 ) );
-    $b_p = hexdec( substr( $clean_primary, 4, 2 ) );
-    $primary_rgb = "{$r_p}, {$g_p}, {$b_p}";
+    $primary_rgb   = tokoku_hex_to_rgb_string( $primary, '0, 123, 255' );
+    $secondary_rgb = tokoku_hex_to_rgb_string( $secondary, '0, 86, 179' );
+    
+    $btn_gradient_smooth = sprintf(
+        'linear-gradient(135deg, %s 0%%, %s 42%%, %s 78%%, %s 100%%)',
+        esc_attr( $primary_light ),
+        esc_attr( $primary ),
+        esc_attr( $primary_mid ),
+        esc_attr( $secondary )
+    );
     
     ?>
     <style id="tokoku-customizer-css">
@@ -410,16 +460,19 @@ function tokoku_customizer_css() {
         html.theme-light,
         body.theme-light {
             --primary: <?php echo esc_attr( $primary ); ?>;
+            --primary-light: <?php echo esc_attr( $primary_light ); ?>;
             --primary-dark: <?php echo esc_attr( $secondary ); ?>;
             --secondary: <?php echo esc_attr( $secondary ); ?>;
             --primary-rgb: <?php echo esc_attr( $primary_rgb ); ?>;
+            --secondary-rgb: <?php echo esc_attr( $secondary_rgb ); ?>;
             --accent: <?php echo esc_attr( $accent ); ?>;
-            --gradient: linear-gradient(135deg, <?php echo esc_attr( $primary ); ?> 0%, <?php echo esc_attr( $secondary ); ?> 100%);
-            --gradient-hover: linear-gradient(135deg, <?php echo esc_attr( $primary_hover ); ?> 0%, <?php echo esc_attr( $primary ); ?> 100%);
-            --gradient-primary: linear-gradient(135deg, <?php echo esc_attr( $primary ); ?> 0%, <?php echo esc_attr( $secondary ); ?> 100%);
-            --gradient-primary-hover: linear-gradient(135deg, <?php echo esc_attr( $primary_hover ); ?> 0%, <?php echo esc_attr( $primary ); ?> 100%);
-            --gradient-wa: linear-gradient(135deg, #25D366 0%, #1ebe5d 38%, #128C7E 100%);
-            --gradient-wa-hover: linear-gradient(135deg, #34e77a 0%, #25D366 45%, #149c8c 100%);
+            --gradient: linear-gradient(135deg, <?php echo esc_attr( $primary_light ); ?> 0%, <?php echo esc_attr( $primary ); ?> 46%, <?php echo esc_attr( $secondary ); ?> 100%);
+            --gradient-hover: linear-gradient(135deg, <?php echo esc_attr( $primary_hover ); ?> 0%, <?php echo esc_attr( $primary ); ?> 54%, <?php echo esc_attr( $primary_mid ); ?> 100%);
+            --gradient-primary: linear-gradient(135deg, <?php echo esc_attr( $primary_light ); ?> 0%, <?php echo esc_attr( $primary ); ?> 46%, <?php echo esc_attr( $secondary ); ?> 100%);
+            --gradient-primary-hover: linear-gradient(135deg, <?php echo esc_attr( $primary_hover ); ?> 0%, <?php echo esc_attr( $primary ); ?> 54%, <?php echo esc_attr( $primary_mid ); ?> 100%);
+            --gradient-text: linear-gradient(135deg, <?php echo esc_attr( $primary ); ?> 0%, <?php echo esc_attr( $primary_mid ); ?> 52%, <?php echo esc_attr( $secondary ); ?> 100%);
+            --gradient-wa: linear-gradient(135deg, #25D366 0%, #1ebe5d 45%, #128C7E 100%);
+            --gradient-wa-hover: linear-gradient(135deg, #34e77a 0%, #25D366 48%, #149c8c 100%);
             --wa-rgb: 37, 211, 102;
             
             --bg: #ffffff;
@@ -451,16 +504,19 @@ function tokoku_customizer_css() {
         body.theme-dark,
         .theme-dark {
             --primary: <?php echo esc_attr( $primary ); ?>;
+            --primary-light: <?php echo esc_attr( $primary_light ); ?>;
             --primary-dark: <?php echo esc_attr( $secondary ); ?>;
             --secondary: <?php echo esc_attr( $secondary ); ?>;
             --primary-rgb: <?php echo esc_attr( $primary_rgb ); ?>;
+            --secondary-rgb: <?php echo esc_attr( $secondary_rgb ); ?>;
             --accent: <?php echo esc_attr( $accent ); ?>;
-            --gradient: linear-gradient(135deg, <?php echo esc_attr( $primary ); ?> 0%, <?php echo esc_attr( $secondary ); ?> 100%);
-            --gradient-hover: linear-gradient(135deg, <?php echo esc_attr( $primary_hover ); ?> 0%, <?php echo esc_attr( $primary ); ?> 100%);
-            --gradient-primary: linear-gradient(135deg, <?php echo esc_attr( $primary ); ?> 0%, <?php echo esc_attr( $secondary ); ?> 100%);
-            --gradient-primary-hover: linear-gradient(135deg, <?php echo esc_attr( $primary_hover ); ?> 0%, <?php echo esc_attr( $primary ); ?> 100%);
-            --gradient-wa: linear-gradient(135deg, #25D366 0%, #1ebe5d 38%, #128C7E 100%);
-            --gradient-wa-hover: linear-gradient(135deg, #34e77a 0%, #25D366 45%, #149c8c 100%);
+            --gradient: linear-gradient(135deg, <?php echo esc_attr( $primary_light ); ?> 0%, <?php echo esc_attr( $primary ); ?> 46%, <?php echo esc_attr( $secondary ); ?> 100%);
+            --gradient-hover: linear-gradient(135deg, <?php echo esc_attr( $primary_hover ); ?> 0%, <?php echo esc_attr( $primary ); ?> 54%, <?php echo esc_attr( $primary_mid ); ?> 100%);
+            --gradient-primary: linear-gradient(135deg, <?php echo esc_attr( $primary_light ); ?> 0%, <?php echo esc_attr( $primary ); ?> 46%, <?php echo esc_attr( $secondary ); ?> 100%);
+            --gradient-primary-hover: linear-gradient(135deg, <?php echo esc_attr( $primary_hover ); ?> 0%, <?php echo esc_attr( $primary ); ?> 54%, <?php echo esc_attr( $primary_mid ); ?> 100%);
+            --gradient-text: linear-gradient(135deg, <?php echo esc_attr( $text_grad_dark_from ); ?> 0%, <?php echo esc_attr( $primary_light ); ?> 52%, <?php echo esc_attr( $text_grad_dark_to ); ?> 100%);
+            --gradient-wa: linear-gradient(135deg, #25D366 0%, #1ebe5d 45%, #128C7E 100%);
+            --gradient-wa-hover: linear-gradient(135deg, #34e77a 0%, #25D366 48%, #149c8c 100%);
             --wa-rgb: 37, 211, 102;
             
             --bg: <?php echo esc_attr( $dark_bg ); ?>;
@@ -489,7 +545,7 @@ function tokoku_customizer_css() {
         }
 
         /* ==========================================================================
-           ELEGANT THEME ACCENT GRADIENT BUTTONS
+           ELEGANT THEME ACCENT GRADIENT BUTTONS (SMOOTH SILK GLIDE)
            Menyesuaikan seluruh tombol situs dengan aksen tema aktif di pengaturan
            ========================================================================== */
         .btn-primary,
@@ -507,13 +563,18 @@ function tokoku_customizer_css() {
         .wp-block-button__link,
         .search-submit,
         .btn.btn-primary {
-            background: linear-gradient(135deg, <?php echo esc_attr( $primary ); ?> 0%, <?php echo esc_attr( $secondary ); ?> 100%) !important;
-            background-image: linear-gradient(135deg, <?php echo esc_attr( $primary ); ?> 0%, <?php echo esc_attr( $secondary ); ?> 100%) !important;
+            background-color: <?php echo esc_attr( $primary ); ?> !important;
+            background-image: <?php echo $btn_gradient_smooth; ?> !important;
+            background-size: 185% 185% !important;
+            background-position: 0% 50% !important;
             color: #ffffff !important;
             border-color: transparent !important;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 16px rgba(<?php echo esc_attr( $primary_rgb ); ?>, 0.35) !important;
-            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18) !important;
-            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s ease !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 16px rgba(<?php echo esc_attr( $primary_rgb ); ?>, 0.32) !important;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.16) !important;
+            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                        box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                        background-position 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                        filter 0.28s ease !important;
         }
 
         .btn-primary:hover,
@@ -531,11 +592,11 @@ function tokoku_customizer_css() {
         .wp-block-button__link:hover,
         .search-submit:hover,
         .btn.btn-primary:hover {
-            background: linear-gradient(135deg, <?php echo esc_attr( $primary_hover ); ?> 0%, <?php echo esc_attr( $primary ); ?> 100%) !important;
-            background-image: linear-gradient(135deg, <?php echo esc_attr( $primary_hover ); ?> 0%, <?php echo esc_attr( $primary ); ?> 100%) !important;
+            background-position: 100% 50% !important;
+            filter: brightness(1.05);
             color: #ffffff !important;
             transform: translateY(-2px) !important;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 8px 24px rgba(<?php echo esc_attr( $primary_rgb ); ?>, 0.48) !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 10px 26px rgba(<?php echo esc_attr( $primary_rgb ); ?>, 0.42) !important;
         }
 
         .btn-primary:active,
@@ -554,37 +615,42 @@ function tokoku_customizer_css() {
         .search-submit:active,
         .btn.btn-primary:active {
             transform: translateY(0) scale(0.98) !important;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 2px 8px rgba(<?php echo esc_attr( $primary_rgb ); ?>, 0.35) !important;
+            filter: brightness(0.98);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 2px 8px rgba(<?php echo esc_attr( $primary_rgb ); ?>, 0.32) !important;
         }
 
         /* ==========================================================================
-           KHUSUS WA-FLOAT: Hijau WhatsApp Elegan (Official Emerald Gradient)
+           KHUSUS WA-FLOAT: Hijau WhatsApp Elegan (Smooth Emerald Silk Gradient)
            ========================================================================== */
         .wa-float__btn,
         .wa-float .wa-float__btn,
         a.wa-float__btn {
-            background: linear-gradient(135deg, #25D366 0%, #1ebe5d 38%, #128C7E 100%) !important;
-            background-image: linear-gradient(135deg, #25D366 0%, #1ebe5d 38%, #128C7E 100%) !important;
+            background-color: #1ebe5d !important;
+            background-image: linear-gradient(135deg, #34e77a 0%, #25D366 36%, #1ebe5d 68%, #128C7E 100%) !important;
+            background-size: 185% 185% !important;
+            background-position: 100% 50% !important;
             color: #ffffff !important;
             border: none !important;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 24px rgba(37, 211, 102, 0.42) !important;
-            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15) !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 8px 24px rgba(37, 211, 102, 0.38) !important;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.14) !important;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                        box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                        background-position 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important;
         }
 
         .wa-float__btn:hover,
         .wa-float .wa-float__btn:hover,
         a.wa-float__btn:hover {
-            background: linear-gradient(135deg, #34e77a 0%, #25D366 45%, #149c8c 100%) !important;
-            background-image: linear-gradient(135deg, #34e77a 0%, #25D366 45%, #149c8c 100%) !important;
+            background-position: 0% 50% !important;
             color: #ffffff !important;
-            transform: translateY(-3px) scale(1.08) !important;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 14px 32px rgba(37, 211, 102, 0.55), 0 0 0 5px rgba(37, 211, 102, 0.2) !important;
+            transform: translateY(-3px) scale(1.06) !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.56), 0 14px 32px rgba(37, 211, 102, 0.5), 0 0 0 5px rgba(37, 211, 102, 0.18) !important;
         }
 
         .wa-float__btn:active,
         .wa-float .wa-float__btn:active,
         a.wa-float__btn:active {
-            background: linear-gradient(135deg, #1ebe5d 0%, #128C7E 100%) !important;
+            background-position: 100% 50% !important;
             transform: scale(0.95) !important;
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 4px 14px rgba(37, 211, 102, 0.35) !important;
         }

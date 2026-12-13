@@ -1479,3 +1479,158 @@
     color: #475569;
     font-weight: 600;
 }
+
+/* 12. Modern SaaS Dashboard Hub & Quick Admin Menu Grid */
+#tokoku_dashboard_widget {
+    border-radius: 14px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04) !important;
+    overflow: hidden;
+}
+
+#tokoku_dashboard_widget .postbox-header {
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 4px 8px;
+}
+
+.tokoku-dash-widget {
+    padding: 18px 18px 20px;
+    background: #ffffff;
+}
+
+.tokoku-dash-header {
+    padding: 14px 16px;
+    border-radius: 14px;
+    background:
+        radial-gradient(ellipse 65% 110% at 96% 0%, rgba(96, 165, 250, 0.32) 0%, rgba(59, 130, 246, 0.08) 48%, transparent 76%),
+        linear-gradient(135deg, #0f172a 0%, #172554 56%, #1d4ed8 100%);
+    border-bottom: none;
+    margin-bottom: 16px;
+    color: #ffffff;
+}
+
+.tokoku-dash-header-icon {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(8px);
+}
+
+.tokoku-dash-title-text strong {
+    color: #ffffff;
+    font-size: 0.98rem;
+    letter-spacing: -0.015em;
+}
+
+.tokoku-dash-subhead {
+    color: rgba(226, 232, 240, 0.85);
+}
+
+.tokoku-dash-version-pill {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(8px);
+}
+
+.tokoku-dash-stat-num {
+    font-variant-numeric: tabular-nums;
+}
+
+.tokoku-dash-section-label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #64748b;
+    margin: 4px 0 10px;
+}
+
+.tokoku-dash-menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.tokoku-dash-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 13px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    text-decoration: none !important;
+    color: #1e293b !important;
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tokoku-dash-menu-item:hover {
+    transform: translateY(-2px);
+    background: #ffffff;
+    border-color: #93c5fd;
+    box-shadow: 0 6px 16px -6px rgba(37, 99, 235, 0.16);
+}
+
+.tokoku-dash-menu-item .dashicons {
+    width: 32px;
+    height: 32px;
+    font-size: 17px;
+    border-radius: 9px;
+    background: #eff6ff;
+    color: #2563eb;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.tokoku-dash-menu-item.is-primary {
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border-color: #93c5fd;
+}
+
+.tokoku-dash-menu-item.is-primary .dashicons {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.tokoku-dash-menu-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 2px;
+}
+
+.tokoku-dash-menu-text strong {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tokoku-dash-menu-text small {
+    font-size: 0.7rem;
+    color: #64748b;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+@media (max-width: 520px) {
+    .tokoku-dash-stats,
+    .tokoku-dash-menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tokoku-dash-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

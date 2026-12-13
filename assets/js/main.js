@@ -1536,4 +1536,33 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
+    // ✨ Smooth Scroll-Reveal (Non-Blocking, GPU-Composited & Reduced-Motion Safe)
+    scheduleIdleTask(() => {
+        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReducedMotion || !('IntersectionObserver' in window)) return;
+
+        const revealTargets = document.querySelectorAll(
+            '.categories-section .section-header, .products-section .section-header, .logos-section, .gmap-reviews-section .section-header, .articles-section .section-header, .faq-section .section-header, .faq-item'
+        );
+        if (!revealTargets.length) return;
+
+        const viewportH = window.innerHeight || document.documentElement.clientHeight;
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+        revealTargets.forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top > viewportH * 0.92) {
+                el.classList.add('tokoku-reveal');
+                revealObserver.observe(el);
+            }
+        });
+    });
+
 });

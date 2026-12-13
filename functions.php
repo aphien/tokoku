@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 
-define( 'TOKOKU_VERSION', '3.9.5' );
+define( 'TOKOKU_VERSION', '4.0.0' );
 define( 'TOKOKU_DIR', get_template_directory() );
 define( 'TOKOKU_URI', get_template_directory_uri() );
 
@@ -123,8 +123,8 @@ if ( ! function_exists( 'tokoku_get_google_font_query' ) ) {
  * style utama, script pencarian AJAX, dan WhatsApp.
  */
 function tokoku_scripts() {
-    // Google Fonts: Lato untuk Seluruh Elemen Website
-    $google_fonts_url = 'https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap';
+    // Google Fonts: Pairing Modern Kekinian (Plus Jakarta Sans untuk Heading/UI + Inter untuk Body/Baca)
+    $google_fonts_url = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
     wp_enqueue_style( 'tokoku-google-fonts', $google_fonts_url, array(), null );
     wp_enqueue_style( 'tokoku-font-awesome', TOKOKU_URI . '/assets/vendor/fontawesome/css/all.min.css', array(), '6.5.2' );
     wp_enqueue_style( 'tokoku-main-style', TOKOKU_URI . '/assets/css/main.css', array(), TOKOKU_VERSION );
@@ -239,48 +239,50 @@ function tokoku_typography_css() {
     ?>
     <style id="tokoku-typography-golden-ratio">
         :root {
-            /* Font Stacks: Lato untuk Seluruh Elemen Website */
-            --font-heading: 'Lato', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            --font-body: 'Lato', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            /* Modern Trendy Font Pairing: Plus Jakarta Sans (Display/UI) + Inter (Body/Reading) */
+            --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-sans: var(--font-body);
             --font-nav: var(--font-heading);
             --font-btn: var(--font-heading);
             --font-price: var(--font-heading);
 
-            /* Golden Ratio Scale (Φ = 1.618) & Fluid Responsive Clamps */
-            --fs-h1: clamp(2.15rem, 1.45rem + 2.8vw, 3.25rem); /* ~34px mobile -> 52px desktop */
-            --fs-h2: clamp(1.32rem, 1rem + 1.44vw, 1.88rem);   /* Diperkecil 20% baik Desktop (~30px) maupun Mobile (~21px) */
-            --fs-h3: clamp(1.35rem, 1.1rem + 1.1vw, 1.78rem);  /* ~22px mobile -> 28px desktop */
-            --fs-h4: clamp(1.125rem, 1rem + 0.5vw, 1.35rem);   /* ~18px mobile -> 21.6px desktop */
-            --fs-h5: clamp(1rem, 0.92rem + 0.3vw, 1.125rem);    /* ~16px mobile -> 18px desktop */
-            --fs-h6: clamp(0.85rem, 0.8rem + 0.2vw, 0.95rem);   /* ~13.6px mobile -> 15px desktop */
+            /* Fluid Responsive Typographic Scale (Web Desktop -> Mobile) */
+            --fs-h1: clamp(1.85rem, 1.35rem + 2.2vw, 3rem);     /* ~30px mobile -> 48px desktop */
+            --fs-h2: clamp(1.3rem, 1.05rem + 1.25vw, 1.85rem);  /* ~21px mobile -> 29.6px desktop */
+            --fs-h3: clamp(1.125rem, 0.98rem + 0.75vw, 1.5rem); /* ~18px mobile -> 24px desktop */
+            --fs-h4: clamp(1rem, 0.94rem + 0.35vw, 1.225rem);   /* ~16px mobile -> 19.6px desktop */
+            --fs-h5: clamp(0.925rem, 0.88rem + 0.2vw, 1.0625rem);
+            --fs-h6: clamp(0.8rem, 0.78rem + 0.12vw, 0.875rem);
 
             --fs-md: var(--fs-h4);
             --fs-lg: var(--fs-h3);
             --fs-xl: var(--fs-h2);
             --fs-xxl: var(--fs-h1);
 
-            /* Body Text & Reading Scale */
+            /* Body Text & Reading Scale (Optimal Legibility on Web & Mobile) */
             --font-size-base: 16px;
             --font-size-base-mobile: 15px;
-            --fs-body: clamp(0.9375rem, 0.9rem + 0.2vw, 1rem); /* 15px mobile -> 16px desktop */
+            --fs-body: clamp(0.9375rem, 0.91rem + 0.16vw, 1rem); /* 15px mobile -> 16px desktop */
             --fs-base: var(--fs-body);
-            --fs-sm: clamp(0.825rem, 0.8rem + 0.1vw, 0.875rem); /* ~13px -> 14px */
-            --fs-xs: clamp(0.725rem, 0.7rem + 0.1vw, 0.775rem); /* ~11.6px -> 12.4px */
-            --fs-2xs: 0.7rem;
+            --fs-sm: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem); /* 13px -> 14px */
+            --fs-xs: clamp(0.725rem, 0.7rem + 0.08vw, 0.78125rem); /* 11.6px -> 12.5px */
+            --fs-2xs: 0.6875rem;
 
             /* UI & E-Commerce Scale */
             --fs-nav: 0.9375rem;          /* 15px */
             --fs-btn: 0.9375rem;          /* 15px */
-            --fs-price-card: 1.0625rem;    /* 17px */
-            --fs-price-single: clamp(1.5rem, 1.25rem + 1vw, 1.85rem); /* 24px - 30px */
+            --fs-price-card: clamp(0.95rem, 0.9rem + 0.22vw, 1.0625rem);
+            --fs-price-single: clamp(1.375rem, 1.18rem + 0.95vw, 1.85rem);
             --fs-footer: 0.875rem;        /* 14px */
 
-            /* Golden Ratio Line Heights & Letter Spacing */
-            --lh-tight: 1.2;              /* Golden Ratio conjugate / crisp geometric balance for Headings */
-            --lh-snug: 1.35;              /* Subheadings H3-H4 */
-            --lh-base: 1.618;             /* The Golden Ratio (Φ): Optimal vertical visual rhythm for reading */
+            /* Crisp Modern Line Heights & Tracking */
+            --lh-tight: 1.18;
+            --lh-snug: 1.32;
+            --lh-base: 1.62;
             --lh-relaxed: 1.75;
             --ls-heading: -0.025em;
+            --ls-body: -0.006em;
 
             /* Font Weights */
             --fw-body: 400;
@@ -293,18 +295,31 @@ function tokoku_typography_css() {
             font-size: var(--fs-body);
             font-weight: var(--fw-body);
             line-height: var(--lh-base);
+            letter-spacing: var(--ls-body);
+            font-optical-sizing: auto;
+            font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
             color: var(--text);
             background-color: var(--bg);
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
         }
 
-        /* Headings - Golden Ratio Hierarchy & Spacing */
+        /* Headings - Modern Geometric Hierarchy & Optical Balance */
         h1, h2, h3, h4, h5, h6 {
             font-family: var(--font-heading);
             color: var(--text);
-            margin-bottom: 0.618em;
+            margin-bottom: 0.58em;
             letter-spacing: var(--ls-heading);
+            font-optical-sizing: auto;
+        }
+
+        h1, h2, h3 {
+            text-wrap: balance;
+        }
+
+        p {
+            text-wrap: pretty;
         }
 
         h1 {
@@ -336,7 +351,7 @@ function tokoku_typography_css() {
             }
         }
 
-        /* Button View All: Disesuaikan -5% dari ukuran sebelumnya dengan animasi gradiasi dinamis */
+        /* Button View All: Disesuaikan -5% dengan efek gradiasi satin halus selaras warna tema */
         .btn-view-all {
             display: inline-flex !important;
             align-items: center !important;
@@ -347,16 +362,17 @@ function tokoku_typography_css() {
             font-size: clamp(1rem, 0.95rem + 0.28vw, 1.09rem) !important;
             font-weight: 700 !important;
             letter-spacing: 0.02em !important;
-            background: linear-gradient(135deg, var(--primary, #007bff) 0%, #3b82f6 25%, #6366f1 50%, #8b5cf6 75%, #0ea5e9 100%) !important;
-            background-size: 280% 280% !important;
+            background-color: var(--primary, #007bff) !important;
+            background-image: linear-gradient(135deg, var(--primary-light, #3b82f6) 0%, var(--primary, #007bff) 38%, var(--secondary, #0056b3) 72%, var(--primary, #007bff) 100%) !important;
+            background-size: 220% 220% !important;
             color: #ffffff !important;
             border-radius: 50px !important;
-            animation: viewAllGradientFlow 4.5s ease infinite alternate, viewAllAuraGlow 3s ease-in-out infinite !important;
-            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.38) !important;
+            animation: viewAllGradientFlow 6s ease-in-out infinite alternate, viewAllAuraGlow 3.6s ease-in-out infinite !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 8px 22px rgba(var(--primary-rgb, 0, 123, 255), 0.34) !important;
             position: relative !important;
             overflow: hidden !important;
             text-decoration: none !important;
-            transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.32s ease !important;
+            transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.32s ease, filter 0.3s ease !important;
         }
 
         .btn-view-all svg,
@@ -370,7 +386,8 @@ function tokoku_typography_css() {
 
         .btn-view-all:hover {
             transform: translateY(-3px) scale(1.03) !important;
-            box-shadow: 0 12px 32px rgba(99, 102, 241, 0.55), 0 0 0 4px rgba(255, 255, 255, 0.2) !important;
+            filter: brightness(1.06);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 14px 32px rgba(var(--primary-rgb, 0, 123, 255), 0.48), 0 0 0 4px rgba(var(--primary-rgb, 0, 123, 255), 0.16) !important;
         }
 
         .btn-view-all:hover svg,
@@ -408,10 +425,10 @@ function tokoku_typography_css() {
 
         @keyframes viewAllAuraGlow {
             0%, 100% {
-                box-shadow: 0 6px 20px rgba(59, 130, 246, 0.38), 0 0 0 0 rgba(99, 102, 241, 0.4);
+                box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 8px 22px rgba(var(--primary-rgb, 0, 123, 255), 0.34), 0 0 0 0 rgba(var(--primary-rgb, 0, 123, 255), 0.3);
             }
             50% {
-                box-shadow: 0 12px 30px rgba(99, 102, 241, 0.52), 0 0 0 5px rgba(99, 102, 241, 0.16);
+                box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 12px 28px rgba(var(--primary-rgb, 0, 123, 255), 0.44), 0 0 0 5px rgba(var(--primary-rgb, 0, 123, 255), 0.12);
             }
         }
 
@@ -784,11 +801,14 @@ function tokoku_typography_css() {
         /* Product Prices in Grid / Cards */
         .product-card .price,
         .product-card .product-price,
+        .product-card__price .price-current,
         .product-grid .price,
         .tokoku-product-price {
             font-family: var(--font-price);
             font-size: var(--fs-price-card) !important;
-            font-weight: 700;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.02em;
         }
 
         /* Single Product Price */
@@ -798,6 +818,8 @@ function tokoku_typography_css() {
             font-family: var(--font-price);
             font-size: var(--fs-price-single) !important;
             font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.025em;
         }
 
         /* Footer Text */
@@ -887,7 +909,7 @@ function tokoku_dashboard_widget_render() {
     $count_produk   = wp_count_posts( 'produk' ) ? (int) wp_count_posts( 'produk' )->publish : 0;
     $count_kategori = (int) wp_count_terms( array( 'taxonomy' => 'kategori_produk', 'hide_empty' => false ) );
     $count_posts    = wp_count_posts( 'post' ) ? (int) wp_count_posts( 'post' )->publish : 0;
-    $wa_number      = get_theme_mod( 'tokoku_wa_number', '6281234567890' );
+    $wa_number      = tokoku_get_wa_number();
     $wa_link        = tokoku_get_wa_url();
     ?>
     <div class="tokoku-dash-widget">
@@ -897,13 +919,13 @@ function tokoku_dashboard_widget_render() {
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20 4H4v2h16V4zm1 10v-2l-1-5H4l-1 5v2h1v6h10v-6h4v6h2v-6h1zm-9 4H6v-4h6v4z"/></svg>
                 </span>
                 <div class="tokoku-dash-title-text">
-                    <strong><?php _e( 'Ringkasan Katalog & Toko Online', 'tokoku' ); ?></strong>
-                    <span class="tokoku-dash-subhead"><?php _e( 'Status sistem & performa katalog toko Anda', 'tokoku' ); ?></span>
+                    <strong><?php esc_html_e( 'TokoKu Store Hub', 'tokoku' ); ?></strong>
+                    <span class="tokoku-dash-subhead"><?php esc_html_e( 'Ringkasan katalog & pintasan menu pengaturan toko', 'tokoku' ); ?></span>
                 </div>
             </div>
             <div class="tokoku-dash-version-pill">
                 <span class="tokoku-status-dot"></span>
-                <span>v<?php echo TOKOKU_VERSION; ?></span>
+                <span>v<?php echo esc_html( TOKOKU_VERSION ); ?></span>
             </div>
         </div>
 
@@ -913,18 +935,8 @@ function tokoku_dashboard_widget_render() {
                     <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-4.86 8.86l-3 3.87L9 13.14 6 17h12l-3.86-5.14z"/></svg>
                 </div>
                 <div class="tokoku-dash-stat-info">
-                    <span class="tokoku-dash-stat-num"><?php echo esc_html( $count_produk ); ?></span>
-                    <span class="tokoku-dash-stat-label"><?php _e( 'Produk Aktif', 'tokoku' ); ?></span>
-                </div>
-            </a>
-
-            <a href="<?php echo esc_url( $wa_link ); ?>" target="_blank" rel="noopener" class="tokoku-dash-stat-card stat-green">
-                <div class="tokoku-dash-stat-icon green">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.26-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.07-.11-.23-.17-.48-.29z"/></svg>
-                </div>
-                <div class="tokoku-dash-stat-info">
-                    <span class="tokoku-dash-stat-num"><?php echo esc_html( $wa_number ); ?></span>
-                    <span class="tokoku-dash-stat-label"><?php _e( 'Jalur WhatsApp', 'tokoku' ); ?></span>
+                    <span class="tokoku-dash-stat-num"><?php echo esc_html( number_format_i18n( $count_produk ) ); ?></span>
+                    <span class="tokoku-dash-stat-label"><?php esc_html_e( 'Produk Aktif', 'tokoku' ); ?></span>
                 </div>
             </a>
 
@@ -933,8 +945,8 @@ function tokoku_dashboard_widget_render() {
                     <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z"/></svg>
                 </div>
                 <div class="tokoku-dash-stat-info">
-                    <span class="tokoku-dash-stat-num"><?php echo esc_html( $count_kategori ); ?></span>
-                    <span class="tokoku-dash-stat-label"><?php _e( 'Kategori Produk', 'tokoku' ); ?></span>
+                    <span class="tokoku-dash-stat-num"><?php echo esc_html( number_format_i18n( $count_kategori ) ); ?></span>
+                    <span class="tokoku-dash-stat-label"><?php esc_html_e( 'Kategori', 'tokoku' ); ?></span>
                 </div>
             </a>
 
@@ -943,32 +955,80 @@ function tokoku_dashboard_widget_render() {
                     <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
                 </div>
                 <div class="tokoku-dash-stat-info">
-                    <span class="tokoku-dash-stat-num"><?php echo esc_html( $count_posts ); ?></span>
-                    <span class="tokoku-dash-stat-label"><?php _e( 'Artikel Blog', 'tokoku' ); ?></span>
+                    <span class="tokoku-dash-stat-num"><?php echo esc_html( number_format_i18n( $count_posts ) ); ?></span>
+                    <span class="tokoku-dash-stat-label"><?php esc_html_e( 'Artikel Blog', 'tokoku' ); ?></span>
+                </div>
+            </a>
+
+            <a href="<?php echo esc_url( $wa_link ); ?>" target="_blank" rel="noopener noreferrer" class="tokoku-dash-stat-card stat-green">
+                <div class="tokoku-dash-stat-icon green">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.26-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.07-.11-.23-.17-.48-.29z"/></svg>
+                </div>
+                <div class="tokoku-dash-stat-info">
+                    <span class="tokoku-dash-stat-num"><?php echo esc_html( $wa_number ); ?></span>
+                    <span class="tokoku-dash-stat-label"><?php esc_html_e( 'WhatsApp CS', 'tokoku' ); ?></span>
                 </div>
             </a>
         </div>
 
-        <div class="tokoku-dash-actions">
-            <a href="<?php echo esc_url( admin_url( 'post-new.php?post_type=produk' ) ); ?>" class="tokoku-dash-btn primary">
+        <div class="tokoku-dash-section-label"><?php esc_html_e( 'Menu Pintasan Cepat Admin', 'tokoku' ); ?></div>
+        <div class="tokoku-dash-menu-grid">
+            <a href="<?php echo esc_url( admin_url( 'post-new.php?post_type=produk' ) ); ?>" class="tokoku-dash-menu-item is-primary">
                 <span class="dashicons dashicons-plus-alt2"></span>
-                <span class="tokoku-btn-text"><?php _e( 'Tambah Produk', 'tokoku' ); ?></span>
+                <span class="tokoku-dash-menu-text">
+                    <strong><?php esc_html_e( 'Tambah Produk', 'tokoku' ); ?></strong>
+                    <small><?php esc_html_e( 'Input katalog baru', 'tokoku' ); ?></small>
+                </span>
             </a>
-            <a href="<?php echo esc_url( admin_url( 'admin.php?page=tokoku-settings&tab=tab-contact' ) ); ?>" class="tokoku-dash-btn secondary">
+            <a href="<?php echo esc_url( admin_url( 'admin.php?page=tokoku-settings&tab=tab-appearance' ) ); ?>" class="tokoku-dash-menu-item">
+                <span class="dashicons dashicons-art"></span>
+                <span class="tokoku-dash-menu-text">
+                    <strong><?php esc_html_e( 'Warna & Tampilan', 'tokoku' ); ?></strong>
+                    <small><?php esc_html_e( 'Tema & Dark Mode', 'tokoku' ); ?></small>
+                </span>
+            </a>
+            <a href="<?php echo esc_url( admin_url( 'admin.php?page=tokoku-settings&tab=tab-page-about' ) ); ?>" class="tokoku-dash-menu-item">
+                <span class="dashicons dashicons-building"></span>
+                <span class="tokoku-dash-menu-text">
+                    <strong><?php esc_html_e( 'Tentang Kami', 'tokoku' ); ?></strong>
+                    <small><?php esc_html_e( 'Profil & Visi Misi', 'tokoku' ); ?></small>
+                </span>
+            </a>
+            <a href="<?php echo esc_url( admin_url( 'admin.php?page=tokoku-settings&tab=tab-contact' ) ); ?>" class="tokoku-dash-menu-item">
                 <span class="dashicons dashicons-location-alt"></span>
-                <span class="tokoku-btn-text"><?php _e( 'Kontak & Workshop', 'tokoku' ); ?></span>
+                <span class="tokoku-dash-menu-text">
+                    <strong><?php esc_html_e( 'Kontak & Workshop', 'tokoku' ); ?></strong>
+                    <small><?php esc_html_e( 'Alamat, CRO & FAQ', 'tokoku' ); ?></small>
+                </span>
             </a>
-            <a href="<?php echo esc_url( admin_url( 'admin.php?page=tokoku-settings' ) ); ?>" class="tokoku-dash-btn secondary">
+            <a href="<?php echo esc_url( admin_url( 'admin.php?page=tokoku-settings&tab=tab-seo' ) ); ?>" class="tokoku-dash-menu-item">
+                <span class="dashicons dashicons-chart-line"></span>
+                <span class="tokoku-dash-menu-text">
+                    <strong><?php esc_html_e( 'SEO & Schema', 'tokoku' ); ?></strong>
+                    <small><?php esc_html_e( 'Google Rich Results', 'tokoku' ); ?></small>
+                </span>
+            </a>
+            <a href="<?php echo esc_url( admin_url( 'admin.php?page=tokoku-settings&tab=tab-slider' ) ); ?>" class="tokoku-dash-menu-item">
+                <span class="dashicons dashicons-images-alt2"></span>
+                <span class="tokoku-dash-menu-text">
+                    <strong><?php esc_html_e( 'Banner Slider', 'tokoku' ); ?></strong>
+                    <small><?php esc_html_e( 'Promo beranda', 'tokoku' ); ?></small>
+                </span>
+            </a>
+        </div>
+
+        <div class="tokoku-dash-actions">
+            <a href="<?php echo esc_url( admin_url( 'admin.php?page=tokoku-settings' ) ); ?>" class="tokoku-dash-btn primary">
                 <span class="dashicons dashicons-admin-generic"></span>
-                <span class="tokoku-btn-text"><?php _e( 'Pengaturan Tokoku', 'tokoku' ); ?></span>
+                <span class="tokoku-btn-text"><?php esc_html_e( 'Semua Pengaturan', 'tokoku' ); ?></span>
             </a>
             <a href="<?php echo esc_url( admin_url( 'admin.php?page=tokoku-settings&tab=tab-update' ) ); ?>" class="tokoku-dash-btn secondary">
                 <span class="dashicons dashicons-update"></span>
-                <span class="tokoku-btn-text"><?php _e( 'Pembaruan Tema', 'tokoku' ); ?></span>
+                <span class="tokoku-btn-text"><?php esc_html_e( 'Cek Pembaruan', 'tokoku' ); ?></span>
             </a>
-            <a href="<?php echo esc_url( home_url( '/' ) ); ?>" target="_blank" rel="noopener" class="tokoku-dash-btn secondary">
+            <a href="<?php echo esc_url( home_url( '/' ) ); ?>" target="_blank" rel="noopener noreferrer" class="tokoku-dash-btn secondary">
                 <span class="dashicons dashicons-external"></span>
-                <span class="tokoku-btn-text"><?php _e( 'Kunjungi Website', 'tokoku' ); ?></span>
+                <span class="tokoku-btn-text"><?php esc_html_e( 'Lihat Website', 'tokoku' ); ?></span>
             </a>
         </div>
     </div>

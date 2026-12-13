@@ -4,7 +4,7 @@
 
 ### Modern WhatsApp Store Engine • Zero WooCommerce Overhead • Enterprise Ready
 
-[![Release](https://img.shields.io/badge/Release-v3.8.0-059669?style=for-the-badge&logo=github)](https://github.com/aphien/tokoku/releases)
+[![Release](https://img.shields.io/badge/Release-v4.0.0-059669?style=for-the-badge&logo=github)](https://github.com/aphien/tokoku/releases)
 [![WordPress](https://img.shields.io/badge/WordPress-6.7%2B-21759B?style=for-the-badge&logo=wordpress)](https://wordpress.org)
 [![PHP](https://img.shields.io/badge/PHP-7.4%20|%208.0%20|%208.1%20|%208.2-777BB4?style=for-the-badge&logo=php)](https://php.net)
 [![Engine](https://img.shields.io/badge/Engine-WhatsApp%20Direct-25D366?style=for-the-badge&logo=whatsapp)](https://wa.me)
@@ -125,6 +125,25 @@ tokoku/
 ---
 
 ## 📋 Log Pembaruan Resmi (v2.6.0+)
+
+### 🚀 v4.0.0 — Redesain UI Kekinian & Tipografi Fluid, Schema SEO `@graph` Google Indexing, Katalog/Tentang/Kontak Modern, Dasbor Admin Hub & Engine Gradasi Halus
+*Rilis Mayor UI/UX, SEO Rich Results, Admin Hub & Harmonisasi Gradasi — 13 Desember 2026*
+- **Tipografi Modern & Tampilan Responsif Kekinian (`functions.php`, `assets/css/main.css`, `assets/css/single-product.css`, `assets/js/main.js`)**:
+  - Pasangan font premium **Plus Jakarta Sans** (heading, navigasi, tombol, harga) + **Inter** (teks bacaan) dengan skala tipografi fluid responsif `clamp()` yang proporsional di Desktop, Tablet, dan Mobile, serta animasi *scroll-reveal* halus.
+- **Upgrade Schema SEO & Google Indexing Otomatis (`includes/seo.php`)**:
+  - Arsitektur **Unified `@graph` JSON-LD** terhubung (`Organization`/`LocalBusiness`/`Store`, `WebSite` + `SearchAction`, `WebPage` kontekstual: `CollectionPage`, `ItemPage`, `AboutPage`, `ContactPage`, `SearchResultsPage`, dan `BreadcrumbList`).
+  - Rich Results `Product` lengkap (`mpn`, `sku`, `brand`, `offers`/`AggregateOffer`, `shippingDetails`, `hasMerchantReturnPolicy` 7 hari ID, `aggregateRating`, `review`), `ItemList` otomatis pada katalog produk, `BlogPosting` untuk artikel, serta `FAQPage` di Beranda & Kontak.
+  - Optimasi snippet SERP otomatis (deskripsi rapi ≤ 158 karakter), judul arsip/kategori/tag terstruktur, relasi `prev`/`next` pagination, `noindex, follow` pada parameter sortir `?orderby=`, serta filter `robots_txt` dengan URL `Sitemap` dan penonaktifan sitemap `users`.
+- **Redesain Kekinian Halaman Katalog Produk, Tentang Kami & Kontak (`assets/css/main.css`, `assets/css/pages.css`)**:
+  - Hero Katalog berkonsep *bento mesh-gradient*, breadcrumb kapsul, badge jumlah produk *frosted glass*, toolbar sortir kapsul, dan sidebar kategori sticky modern.
+  - Halaman Tentang Kami & Kontak diperbarui dengan *ambient radial hero*, chip metadata kaca buram, elevasi kartu modern, indikator CS online aktif, serta dukungan penuh Light & Dark Mode.
+- **Perbaikan Menu Admin & Widget Dasbor Hub (`includes/admin-page.php`, `functions.php`, `assets/css/admin.css`)**:
+  - Merampingkan submenu sidebar `Tokoku` menjadi 8 navigasi inti terstruktur dengan highlight otomatis untuk seluruh 14 tab pengaturan serta styling sidebar modern.
+  - Widget Dasbor WordPress ditingkatkan menjadi **TokoKu Store Hub** dengan header gradien + badge versi, 4 kartu statistik toko, dan 6 menu pintasan cepat admin.
+- **Perbaikan Efek Gradasi Satin Halus Seluruh Tema (`includes/customizer.php`, `functions.php`, `assets/css/main.css`, `assets/css/pages.css`, `assets/css/admin.css`)**:
+  - Engine warna dinamis baru (`tokoku_hex_to_rgb_string()`, `tokoku_mix_hex_colors()`) menghasilkan gradasi multi-stop bebas *banding* yang 100% selaras dengan Warna Utama & Warna Gradasi Customizer, transisi hover tombol mulus berbasis `background-position`, serta `--gradient-text` ber-kontras tinggi di Dark Mode.
+
+---
 
 ### 🚀 v3.8.0 — Fitur Google Maps Review Slider Interaktif, Sinkronisasi Hybrid Places API & Proteksi Anti-Bentrok Modul Plugin
 *Rilis Fitur Ulasan Google Maps, Integrasi API Hybrid & Stabilitas Admin — 28 Oktober 2026*

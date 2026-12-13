@@ -13,9 +13,10 @@
 .jp-page {
     position: relative;
     overflow-x: hidden;
-    font-family: var(--font-heading, 'Lato', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    font-family: var(--font-body, 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
     font-size: var(--fs-body, 1rem);
-    line-height: var(--lh-base, 1.6);
+    line-height: var(--lh-base, 1.62);
+    letter-spacing: var(--ls-body, -0.006em);
     color: var(--text, #1f2937);
     background-color: var(--bg, #f8fafc);
     -webkit-font-smoothing: antialiased;
@@ -132,9 +133,11 @@
 }
 
 .jp-text-gradient {
-    background: var(--gradient, linear-gradient(135deg, var(--primary, #007bff) 0%, var(--secondary, var(--primary-dark, #0056b3)) 100%));
+    background-image: var(--gradient-text, var(--gradient, linear-gradient(135deg, var(--primary, #007bff) 0%, var(--secondary, var(--primary-dark, #0056b3)) 100%)));
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
+    color: transparent;
     display: inline;
 }
 
@@ -941,7 +944,9 @@ body.theme-dark .jp-logo-item__badge-text {
 /* CTA Box */
 .jp-cta {
     position: relative;
-    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    background:
+        radial-gradient(ellipse 65% 90% at 92% 0%, rgba(var(--primary-rgb, 0, 123, 255), 0.38) 0%, rgba(var(--primary-rgb, 0, 123, 255), 0.1) 48%, transparent 76%),
+        linear-gradient(135deg, #0b1120 0%, #132247 54%, var(--secondary, #1d4ed8) 100%);
     color: #ffffff;
     border-radius: 24px;
     padding: 55px 45px;
@@ -955,12 +960,12 @@ body.theme-dark .jp-logo-item__badge-text {
 
 .jp-cta__glow {
     position: absolute;
-    top: -50%;
-    right: -10%;
-    width: 400px;
-    height: 400px;
-    background: radial-gradient(circle, rgba(0, 198, 255, 0.3) 0%, transparent 70%);
-    filter: blur(50px);
+    top: -45%;
+    right: -8%;
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, rgba(var(--primary-rgb, 0, 123, 255), 0.34) 0%, rgba(var(--primary-rgb, 0, 123, 255), 0.08) 45%, transparent 72%);
+    filter: blur(55px);
     pointer-events: none;
 }
 
@@ -2336,4 +2341,216 @@ body.theme-dark .jp-social-badge--twitter:hover .jp-social-badge__icon {
     .jp-logo-item img {
         max-height: 36px;
     }
+}
+
+/* ==========================================================================
+   10. MODERN TRENDY KEKINIAN REDESIGN (TENTANG KAMI & KONTAK)
+   ========================================================================== */
+.jp-page .jp-hero {
+    background-color: var(--bg, #f8fafc);
+    background-image:
+        radial-gradient(ellipse 68% 85% at 88% 4%, rgba(var(--primary-rgb, 0, 123, 255), 0.12) 0%, rgba(var(--primary-rgb, 0, 123, 255), 0.04) 44%, transparent 74%),
+        radial-gradient(ellipse 56% 74% at 10% 94%, rgba(var(--secondary-rgb, 0, 86, 179), 0.07) 0%, rgba(var(--secondary-rgb, 0, 86, 179), 0.02) 48%, transparent 75%),
+        linear-gradient(180deg, var(--bg2, #f1f5f9) 0%, var(--bg, #f8fafc) 100%);
+    padding: clamp(44px, 6vw, 82px) 0 clamp(50px, 6.5vw, 86px);
+}
+
+.jp-page .jp-hero__glow {
+    opacity: 0.38;
+    background: radial-gradient(circle, rgba(var(--primary-rgb, 0, 123, 255), 0.18) 0%, rgba(var(--primary-rgb, 0, 123, 255), 0.05) 45%, transparent 72%);
+}
+
+:is(.theme-dark, html.theme-dark, body.theme-dark) .jp-page .jp-hero {
+    background-color: var(--bg, #0b0f1a);
+    background-image:
+        radial-gradient(ellipse 68% 85% at 88% 4%, rgba(var(--primary-rgb, 59, 130, 246), 0.2) 0%, rgba(var(--primary-rgb, 59, 130, 246), 0.06) 46%, transparent 76%),
+        radial-gradient(ellipse 56% 74% at 10% 94%, rgba(var(--secondary-rgb, 37, 99, 235), 0.13) 0%, rgba(var(--secondary-rgb, 37, 99, 235), 0.03) 48%, transparent 75%),
+        linear-gradient(180deg, #111827 0%, var(--bg, #0b0f1a) 100%);
+}
+
+.jp-page .jp-breadcrumb {
+    display: inline-flex;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--border, #e2e8f0);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+:is(.theme-dark, html.theme-dark, body.theme-dark) .jp-page .jp-breadcrumb {
+    background: rgba(20, 27, 45, 0.75);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.jp-page .jp-hero__title,
+.jp-page .jp-section__title,
+.jp-page .jp-card__title,
+.jp-page .jp-step__title,
+.jp-page .jp-vm__title,
+.jp-page .jp-contact-card__title,
+.jp-page .jp-contact-form-box__title {
+    font-family: var(--font-heading, 'Plus Jakarta Sans', system-ui, sans-serif);
+    letter-spacing: -0.028em;
+    text-wrap: balance;
+}
+
+.jp-page .jp-hero__lead,
+.jp-page .jp-section__sub,
+.jp-page .jp-prose,
+.jp-page .jp-card__text,
+.jp-page .jp-step__text,
+.jp-page .jp-contact-card__desc {
+    font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+    text-wrap: pretty;
+}
+
+.jp-page .jp-meta-chips li {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    font-family: var(--font-heading, 'Plus Jakarta Sans', system-ui, sans-serif);
+    font-weight: 600;
+    transition: transform 0.25s var(--ease-smooth), border-color 0.25s ease;
+}
+
+.jp-page .jp-meta-chips li:hover {
+    transform: translateY(-2px);
+    border-color: rgba(var(--primary-rgb, 0, 123, 255), 0.35);
+}
+
+:is(.theme-dark, html.theme-dark, body.theme-dark) .jp-page .jp-meta-chips li {
+    background: rgba(20, 27, 45, 0.85);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #cbd5e1;
+}
+
+/* Bento Stats Bar (Tentang Kami) */
+.jp-page .jp-stats__item {
+    border-radius: 22px;
+    padding: 28px 20px;
+    transition: transform 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth), border-color 0.3s ease;
+}
+
+.jp-page .jp-stats__item:hover {
+    transform: translateY(-5px);
+    border-color: rgba(var(--primary-rgb, 0, 123, 255), 0.35);
+    box-shadow: 0 18px 36px -14px rgba(15, 23, 42, 0.12);
+}
+
+.jp-page .jp-stats__value {
+    font-family: var(--font-heading, 'Plus Jakarta Sans', system-ui, sans-serif);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+}
+
+/* Modern Bento Cards & Steps */
+.jp-page .jp-card,
+.jp-page .jp-step,
+.jp-page .jp-vm__card,
+.jp-page .jp-contact-card,
+.jp-page .jp-contact-form-box,
+.jp-page .jp-quote-card {
+    border-radius: 24px;
+    transition: transform 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth), border-color 0.3s ease;
+}
+
+.jp-page .jp-card:hover,
+.jp-page .jp-step:hover,
+.jp-page .jp-vm__card:hover,
+.jp-page .jp-contact-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 44px -16px rgba(15, 23, 42, 0.12);
+    border-color: rgba(var(--primary-rgb, 0, 123, 255), 0.35);
+}
+
+/* Contact Featured Card & Form Polish */
+.jp-page .jp-contact-card--featured {
+    position: relative;
+    border-color: rgba(16, 185, 129, 0.32);
+    background-color: var(--card-bg, #ffffff);
+    background-image: radial-gradient(ellipse 85% 75% at 100% 0%, rgba(16, 185, 129, 0.12) 0%, rgba(16, 185, 129, 0.04) 45%, transparent 74%);
+    box-shadow: 0 16px 38px -14px rgba(16, 185, 129, 0.16);
+}
+
+:is(.theme-dark, html.theme-dark, body.theme-dark) .jp-page .jp-contact-card--featured {
+    background-color: #141b2d;
+    background-image: radial-gradient(ellipse 85% 75% at 100% 0%, rgba(16, 185, 129, 0.18) 0%, rgba(16, 185, 129, 0.05) 45%, transparent 74%);
+    border-color: rgba(52, 211, 153, 0.32);
+    box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.55);
+}
+
+.jp-page .jp-input,
+.jp-page .jp-select,
+.jp-page .jp-textarea {
+    border-radius: 14px;
+    font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.jp-page .jp-input:focus,
+.jp-page .jp-select:focus,
+.jp-page .jp-textarea:focus {
+    box-shadow: 0 0 0 4px rgba(var(--primary-rgb, 0, 123, 255), 0.14);
+}
+
+/* Agent Item with Live Online Status Dot */
+.jp-page .jp-agent-item {
+    border-radius: 16px;
+    transition: transform 0.25s var(--ease-smooth), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.jp-page .jp-agent-item:hover {
+    transform: translateY(-2px);
+    border-color: rgba(16, 185, 129, 0.4);
+    box-shadow: 0 8px 20px -8px rgba(16, 185, 129, 0.2);
+}
+
+.jp-page .jp-agent-item__name {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.jp-page .jp-agent-item__name::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
+    flex-shrink: 0;
+}
+
+.jp-page .jp-social-badge {
+    border-radius: 14px;
+    transition: transform 0.25s var(--ease-smooth), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.jp-page .jp-social-badge:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.14);
+}
+
+.jp-page .jp-faq-item {
+    border-radius: 18px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.jp-page .jp-faq-item[open] {
+    border-color: rgba(var(--primary-rgb, 0, 123, 255), 0.35);
+    box-shadow: 0 12px 28px -12px rgba(var(--primary-rgb, 0, 123, 255), 0.14);
+}
+
+.jp-page .jp-cta {
+    border-radius: 28px;
+    box-shadow: 0 24px 54px -18px rgba(var(--primary-rgb, 0, 123, 255), 0.35);
+}
+
+.jp-page .jp-btn {
+    font-family: var(--font-heading, 'Plus Jakarta Sans', system-ui, sans-serif);
+    letter-spacing: -0.01em;
+}
+
+.jp-page .jp-btn:active {
+    transform: scale(0.97);
 }

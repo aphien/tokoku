@@ -22,9 +22,13 @@
     --text-muted: #6b7280;
 
     --primary: #007bff;
+    --primary-light: #3b82f6;
     --primary-dark: #0056b3;
+    --secondary: #0056b3;
     --primary-rgb: 0, 123, 255;
-    --gradient: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    --secondary-rgb: 0, 86, 179;
+    --gradient: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 46%, var(--primary-dark) 100%);
+    --gradient-text: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
 
     /* Master Harmonized Gradient Palette (Perfectionist Depth) */
     --gradient-primary: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #1e40af 100%);
@@ -67,9 +71,10 @@
     --ease: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     --max-w: 1200px;
 
-    /* Font Families: Lato untuk Seluruh Elemen Website */
-    --font-heading: 'Lato', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --font-body: 'Lato', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    /* Modern Trendy Font Pairing: Plus Jakarta Sans (Display/UI) + Inter (Body/Reading) */
+    --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-sans: var(--font-body);
     --font-nav: var(--font-heading);
     --font-btn: var(--font-heading);
     --font-price: var(--font-heading);
@@ -87,29 +92,30 @@
     --slider-dot-color: rgba(255, 255, 255, 0.55);
     --slider-dot-active: #ffffff;
 
-    /* Golden Ratio (Φ = 1.618) Modular Typographic Scale via clamp() */
-    --fs-h1: clamp(2.15rem, 1.45rem + 2.8vw, 3.25rem); /* Mobile ~34px -> Desktop 52px */
-    --fs-h2: clamp(1.32rem, 1rem + 1.44vw, 1.88rem);   /* Diperkecil 20% (Mobile ~21px -> Desktop ~30px) */
-    --fs-h3: clamp(1.35rem, 1.1rem + 1.1vw, 1.78rem);  /* Mobile ~22px -> Desktop 28px */
-    --fs-h4: clamp(1.125rem, 1rem + 0.5vw, 1.35rem);   /* Mobile ~18px -> Desktop 21.6px */
-    --fs-h5: clamp(1rem, 0.92rem + 0.3vw, 1.125rem);    /* Mobile ~16px -> Desktop 18px */
-    --fs-h6: clamp(0.85rem, 0.8rem + 0.2vw, 0.95rem);   /* Mobile ~13.6px -> Desktop 15px */
-    --fs-body: clamp(0.9375rem, 0.9rem + 0.2vw, 1rem); /* 15px mobile -> 16px desktop */
-    --fs-base: clamp(0.9375rem, 0.9rem + 0.2vw, 1rem);
-    --fs-sm: clamp(0.825rem, 0.8rem + 0.1vw, 0.875rem); /* ~13px -> 14px */
-    --fs-xs: clamp(0.725rem, 0.7rem + 0.1vw, 0.775rem); /* ~11.6px -> 12.4px */
-    --fs-2xs: 0.7rem;
+    /* Fluid Responsive Typographic Scale via clamp() */
+    --fs-h1: clamp(1.85rem, 1.35rem + 2.2vw, 3rem);     /* Mobile ~30px -> Desktop 48px */
+    --fs-h2: clamp(1.3rem, 1.05rem + 1.25vw, 1.85rem);  /* Mobile ~21px -> Desktop ~30px */
+    --fs-h3: clamp(1.125rem, 0.98rem + 0.75vw, 1.5rem); /* Mobile ~18px -> Desktop 24px */
+    --fs-h4: clamp(1rem, 0.94rem + 0.35vw, 1.225rem);   /* Mobile ~16px -> Desktop ~20px */
+    --fs-h5: clamp(0.925rem, 0.88rem + 0.2vw, 1.0625rem);
+    --fs-h6: clamp(0.8rem, 0.78rem + 0.12vw, 0.875rem);
+    --fs-body: clamp(0.9375rem, 0.91rem + 0.16vw, 1rem); /* 15px mobile -> 16px desktop */
+    --fs-base: var(--fs-body);
+    --fs-sm: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem); /* 13px -> 14px */
+    --fs-xs: clamp(0.725rem, 0.7rem + 0.08vw, 0.78125rem); /* 11.6px -> 12.5px */
+    --fs-2xs: 0.6875rem;
     --fs-md: var(--fs-h4);
     --fs-lg: var(--fs-h3);
     --fs-xl: var(--fs-h2);
     --fs-xxl: var(--fs-h1);
 
-    /* Golden Ratio Typographic Line Heights & Spacing */
-    --lh-tight: 1.2;        /* Headings H1-H2 tight crisp line-height */
-    --lh-snug: 1.35;        /* Subheadings H3-H4 */
-    --lh-base: 1.618;       /* The Golden Ratio: Optimal vertical visual rhythm for reading */
+    /* Crisp Modern Line Heights & Spacing */
+    --lh-tight: 1.18;
+    --lh-snug: 1.32;
+    --lh-base: 1.62;
     --lh-relaxed: 1.75;
     --ls-heading: -0.025em;
+    --ls-body: -0.006em;
 }
 
 :root.theme-dark,
@@ -136,8 +142,9 @@ body.theme-dark,
     --orange: #f59e0b;
     --green: #10b981;
     --red: #f87171;
-    --gradient-primary: linear-gradient(135deg, #2563eb 0%, #3b82f6 50%, #1d4ed8 100%);
-    --gradient-primary-hover: linear-gradient(135deg, #3b82f6 0%, #60a5fa 50%, #2563eb 100%);
+    --gradient-primary: linear-gradient(135deg, var(--primary-light, #3b82f6) 0%, var(--primary, #2563eb) 48%, var(--secondary, #1d4ed8) 100%);
+    --gradient-primary-hover: linear-gradient(135deg, #60a5fa 0%, var(--primary, #3b82f6) 50%, var(--secondary, #2563eb) 100%);
+    --gradient-text: linear-gradient(135deg, #60a5fa 0%, var(--primary-light, #93c5fd) 55%, #38bdf8 100%);
     --gradient-wa: linear-gradient(135deg, #25D366 0%, #1ebe5d 38%, #128C7E 100%);
     --gradient-wa-hover: linear-gradient(135deg, #34e77a 0%, #25D366 45%, #149c8c 100%);
     --gradient-wa-subtle: linear-gradient(135deg, rgba(37, 211, 102, 0.2) 0%, rgba(18, 140, 126, 0.08) 100%);
@@ -1320,7 +1327,9 @@ input.search-input:active,
 
 /* Slide Placeholder Elegan (Bila belum ada banner diunggah) */
 .slide--placeholder {
-    background: linear-gradient(135deg, #1e3a8a 0%, #0284c7 50%, #0d9488 100%);
+    background:
+        radial-gradient(620px circle at 85% 10%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 45%, transparent 72%),
+        linear-gradient(135deg, #0f172a 0%, var(--secondary, #0056b3) 52%, var(--primary, #007bff) 100%);
     color: #ffffff;
     text-align: center;
     display: flex;
@@ -1676,15 +1685,16 @@ input.search-input:active,
     font-size: clamp(1rem, 0.95rem + 0.28vw, 1.09rem);
     font-weight: 700;
     letter-spacing: 0.02em;
-    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 25%, #3b82f6 50%, #1d4ed8 75%, #1e40af 100%);
-    background-size: 240% 240%;
+    background-color: var(--primary, #007bff);
+    background-image: linear-gradient(135deg, var(--primary-light, #3b82f6) 0%, var(--primary, #007bff) 38%, var(--secondary, #0056b3) 72%, var(--primary, #007bff) 100%);
+    background-size: 220% 220%;
     color: #ffffff !important;
     border-radius: 50px;
-    transition: transform 0.32s var(--ease-spring), box-shadow 0.32s var(--ease-smooth);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 22px rgba(37, 99, 235, 0.38);
+    transition: transform 0.32s var(--ease-spring), box-shadow 0.32s var(--ease-smooth), filter 0.3s ease;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 8px 22px rgba(var(--primary-rgb, 0, 123, 255), 0.34);
     position: relative;
     overflow: hidden;
-    animation: viewAllGradientFlow 5s ease infinite alternate, viewAllAuraGlow 3.2s ease-in-out infinite;
+    animation: viewAllGradientFlow 6s ease-in-out infinite alternate, viewAllAuraGlow 3.6s ease-in-out infinite;
     text-decoration: none;
 }
 
@@ -1704,12 +1714,13 @@ input.search-input:active,
 
 .btn-view-all:hover {
     transform: translateY(-3px) scale(1.03);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 12px 30px rgba(37, 99, 235, 0.5), 0 0 0 3px rgba(37, 99, 235, 0.18);
+    filter: brightness(1.06);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 14px 32px rgba(var(--primary-rgb, 0, 123, 255), 0.48), 0 0 0 4px rgba(var(--primary-rgb, 0, 123, 255), 0.16);
 }
 
 .btn-view-all:active {
     transform: scale(0.97);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 4px 14px rgba(37, 99, 235, 0.38);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 4px 14px rgba(var(--primary-rgb, 0, 123, 255), 0.35);
 }
 
 .btn-view-all svg,
@@ -4390,7 +4401,7 @@ body.menu-open {
     width: 4px;
     height: 16px;
     border-radius: 4px;
-    background: linear-gradient(135deg, var(--primary) 0%, #8b5cf6 100%);
+    background: var(--gradient, linear-gradient(135deg, var(--primary) 0%, var(--secondary, var(--primary-dark)) 100%));
     display: inline-block;
 }
 
@@ -10499,6 +10510,597 @@ label,
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
     transform: translate3d(0, 0, 0);
+}
+
+/* ==========================================================================
+   MODERN TRENDY UI POLISH, SMOOTH MOTION & RESPONSIVE TYPOGRAPHY (WEB & MOBILE)
+   ========================================================================== */
+
+/* 1. Selection & Crisp Optical Font Rendering */
+::selection {
+    background: rgba(var(--primary-rgb, 0, 123, 255), 0.18);
+    color: var(--text);
+}
+
+:is(.theme-dark, html.theme-dark, body.theme-dark) ::selection {
+    background: rgba(96, 165, 250, 0.3);
+    color: #f8fafc;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    font-optical-sizing: auto;
+    letter-spacing: var(--ls-body, -0.006em);
+}
+
+.price-current,
+.price-original,
+.count-num,
+.pill-count,
+.rating-number,
+.slider-counter-current,
+.slider-counter-total {
+    font-variant-numeric: tabular-nums;
+}
+
+/* 2. Smooth Frosted Glass Header & Adaptive 3-Column Web Layout */
+.site-header {
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    transition: background-color 0.32s var(--ease-smooth),
+                box-shadow 0.32s var(--ease-smooth),
+                border-color 0.32s var(--ease-smooth);
+}
+
+.site-header.sticky {
+    box-shadow: 0 8px 30px -10px rgba(15, 23, 42, 0.1);
+}
+
+:is(.theme-dark, html.theme-dark, body.theme-dark) .site-header.sticky {
+    box-shadow: 0 10px 34px -8px rgba(0, 0, 0, 0.55);
+}
+
+.header-flex {
+    grid-template-columns: minmax(150px, 230px) minmax(0, 1fr) minmax(96px, 230px);
+}
+
+.mode-toggle,
+.menu-toggle {
+    transition: transform 0.25s var(--ease-spring),
+                background-color 0.25s var(--ease-smooth),
+                color 0.25s var(--ease-smooth),
+                box-shadow 0.25s var(--ease-smooth);
+}
+
+.mode-toggle:hover,
+.menu-toggle:hover {
+    transform: translateY(-1px) scale(1.04);
+}
+
+.mode-toggle:active,
+.menu-toggle:active {
+    transform: scale(0.94);
+}
+
+/* 3. Trendy Bento Surfaces & Ultra-Smooth Micro-Interactions */
+.slider-container {
+    border-radius: clamp(16px, 2vw, 26px);
+    box-shadow: 0 14px 36px -14px rgba(15, 23, 42, 0.14);
+    transition: box-shadow 0.4s var(--ease-smooth);
+}
+
+:is(.theme-dark, html.theme-dark, body.theme-dark) .slider-container {
+    box-shadow: 0 18px 42px -14px rgba(0, 0, 0, 0.62);
+}
+
+.section-header {
+    margin-bottom: clamp(22px, 3vw, 34px);
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    letter-spacing: -0.028em;
+    text-wrap: balance;
+}
+
+.section-subtitle {
+    font-family: var(--font-body);
+    color: var(--text2);
+    max-width: 62ch;
+    text-wrap: pretty;
+}
+
+.product-card {
+    border-radius: 22px;
+    transition: transform 0.4s var(--ease-smooth),
+                box-shadow 0.4s var(--ease-smooth),
+                border-color 0.3s var(--ease-smooth);
+    will-change: transform;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px -14px rgba(15, 23, 42, 0.13), 0 0 0 1px rgba(var(--primary-rgb, 0, 123, 255), 0.16);
+}
+
+.product-card:active {
+    transform: translateY(-2px) scale(0.99);
+}
+
+.product-card__image img {
+    transition: transform 0.65s var(--ease-smooth);
+}
+
+.product-card:hover .product-card__image img {
+    transform: scale(1.06);
+}
+
+.product-card__title a {
+    font-family: var(--font-heading);
+    letter-spacing: -0.015em;
+    transition: color 0.22s var(--ease-smooth);
+}
+
+.category-item {
+    border-radius: 20px;
+    transition: transform 0.35s var(--ease-smooth),
+                box-shadow 0.35s var(--ease-smooth),
+                border-color 0.3s var(--ease-smooth),
+                background-color 0.3s var(--ease-smooth);
+}
+
+.category-item:active {
+    transform: scale(0.96);
+}
+
+.article-card {
+    border-radius: 22px;
+    transition: transform 0.4s var(--ease-smooth),
+                box-shadow 0.4s var(--ease-smooth);
+}
+
+.article-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 44px -14px rgba(15, 23, 42, 0.22);
+}
+
+.article-card__bg {
+    transition: transform 0.7s var(--ease-smooth);
+}
+
+.article-card__title {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+.gmap-summary-card,
+.gmap-review-card {
+    border-radius: 20px;
+    transition: transform 0.35s var(--ease-smooth),
+                box-shadow 0.35s var(--ease-smooth),
+                border-color 0.3s var(--ease-smooth);
+}
+
+.gmap-review-card:hover {
+    transform: translateY(-4px);
+}
+
+.faq-item {
+    border-radius: 18px;
+    transition: transform 0.3s var(--ease-smooth),
+                border-color 0.3s var(--ease-smooth),
+                box-shadow 0.35s var(--ease-smooth),
+                background-color 0.3s var(--ease-smooth);
+}
+
+.faq-question h3 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+}
+
+.category-pill,
+.cat-filter-item {
+    font-family: var(--font-heading);
+    transition: transform 0.25s var(--ease-smooth),
+                background-color 0.25s var(--ease-smooth),
+                color 0.25s var(--ease-smooth),
+                border-color 0.25s var(--ease-smooth),
+                box-shadow 0.25s var(--ease-smooth);
+}
+
+.category-pill:active,
+.cat-filter-item:active {
+    transform: scale(0.96);
+}
+
+/* 4. Smooth Scroll-Reveal System (GPU-Composited & Reduced-Motion Safe) */
+.tokoku-reveal {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition: opacity 0.6s var(--ease-smooth),
+                transform 0.6s var(--ease-smooth);
+}
+
+.tokoku-reveal.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .tokoku-reveal,
+    .tokoku-reveal.is-visible {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+    .product-card,
+    .category-item,
+    .article-card,
+    .faq-item,
+    .gmap-review-card {
+        transition: none !important;
+    }
+}
+
+/* 5. Responsive Layout Refinements: Laptop & Tablet (769px – 1180px) */
+@media (max-width: 1180px) and (min-width: 769px) {
+    .container {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .header-flex {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 18px;
+    }
+
+    .header-search-centered {
+        max-width: 480px;
+    }
+}
+
+@media (max-width: 1024px) and (min-width: 769px) {
+    :root {
+        --fs-h1: clamp(1.65rem, 1.3rem + 1.6vw, 2.35rem);
+        --fs-h2: clamp(1.25rem, 1.05rem + 0.9vw, 1.6rem);
+        --fs-h3: clamp(1.08rem, 0.95rem + 0.5vw, 1.32rem);
+        --fs-body: 0.9375rem;
+        --fs-base: 0.9375rem;
+    }
+
+    .product-grid,
+    .home .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .archive-container {
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 22px;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px;
+    }
+}
+
+/* 6. Responsive Polish & Smooth App-Like Feel on Mobile (<= 768px) */
+@media (max-width: 768px) {
+    html {
+        scroll-padding-top: 72px;
+    }
+
+    .site-main {
+        overflow-x: clip;
+    }
+
+    .container {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .site-header {
+        backdrop-filter: blur(22px) saturate(185%);
+        -webkit-backdrop-filter: blur(22px) saturate(185%);
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .product-card {
+        border-radius: 16px;
+    }
+
+    .product-card:hover {
+        transform: none;
+    }
+
+    .product-card:active {
+        transform: scale(0.985);
+    }
+
+    .product-card__content {
+        padding: 11px 11px 13px;
+    }
+
+    .product-card__category {
+        font-size: 0.675rem;
+        letter-spacing: 0.04em;
+        margin-bottom: 4px;
+    }
+
+    .product-card__price {
+        padding-top: 8px;
+        margin-bottom: 10px;
+    }
+
+    .article-card {
+        border-radius: 16px;
+    }
+
+    .gmap-summary-card,
+    .gmap-review-card,
+    .faq-item {
+        border-radius: 16px;
+    }
+
+    .bottom-nav .nav-item {
+        font-family: var(--font-heading);
+        letter-spacing: -0.01em;
+        transition: transform 0.22s var(--ease-spring), color 0.2s ease;
+    }
+
+    .bottom-nav .nav-item:active {
+        transform: scale(0.9);
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .product-grid {
+        gap: 10px;
+    }
+
+    .product-card {
+        border-radius: 14px;
+    }
+
+    .product-card__content {
+        padding: 10px 10px 12px;
+    }
+}
+
+/* ==========================================================================
+   7. MODERN KEKINIAN REDESIGN: HALAMAN KATALOG PRODUK (.product-archive)
+   ========================================================================== */
+.product-archive .archive-breadcrumbs {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--card-bg, #ffffff);
+    border: 1px solid var(--border);
+    font-family: var(--font-heading);
+    font-size: var(--fs-xs);
+    margin: 22px 0 18px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+:is(.theme-dark, html.theme-dark, body.theme-dark) .product-archive .archive-breadcrumbs {
+    background: rgba(20, 27, 45, 0.85);
+    border-color: rgba(255, 255, 255, 0.09);
+}
+
+.product-archive .archive-header-hero {
+    padding: clamp(24px, 3.2vw, 40px) clamp(22px, 3.6vw, 42px);
+    border-radius: 26px;
+    background-color: var(--card-bg, #ffffff);
+    background-image:
+        radial-gradient(ellipse 75% 95% at 94% -12%, rgba(var(--primary-rgb, 0, 123, 255), 0.12) 0%, rgba(var(--primary-rgb, 0, 123, 255), 0.04) 45%, transparent 74%),
+        radial-gradient(ellipse 60% 80% at 6% 112%, rgba(var(--secondary-rgb, 0, 86, 179), 0.07) 0%, rgba(var(--secondary-rgb, 0, 86, 179), 0.02) 48%, transparent 75%);
+    border: 1px solid var(--border);
+    box-shadow: 0 14px 36px -16px rgba(15, 23, 42, 0.09);
+    margin-bottom: 26px;
+}
+
+.product-archive .archive-header-hero::before {
+    display: none;
+}
+
+:is(.theme-dark, html.theme-dark, body.theme-dark) .product-archive .archive-header-hero {
+    background-color: #141b2d;
+    background-image:
+        radial-gradient(ellipse 75% 95% at 94% -12%, rgba(var(--primary-rgb, 59, 130, 246), 0.22) 0%, rgba(var(--primary-rgb, 59, 130, 246), 0.07) 46%, transparent 76%),
+        radial-gradient(ellipse 60% 80% at 6% 112%, rgba(var(--secondary-rgb, 37, 99, 235), 0.14) 0%, rgba(var(--secondary-rgb, 37, 99, 235), 0.04) 48%, transparent 75%);
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 18px 42px -16px rgba(0, 0, 0, 0.55);
+}
+
+.product-archive .archive-badge {
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(var(--primary-rgb, 0, 123, 255), 0.1);
+    border: 1px solid rgba(var(--primary-rgb, 0, 123, 255), 0.2);
+    font-family: var(--font-heading);
+    letter-spacing: 0.06em;
+}
+
+:is(.theme-dark, html.theme-dark, body.theme-dark) .product-archive .archive-badge {
+    background: rgba(59, 130, 246, 0.16);
+    border-color: rgba(96, 165, 250, 0.3);
+    color: #60a5fa;
+}
+
+.product-archive .archive-main-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 10px;
+}
+
+.product-archive .archive-subtitle {
+    font-family: var(--font-body);
+    font-size: clamp(0.875rem, 0.84rem + 0.18vw, 0.96rem);
+    line-height: 1.65;
+    max-width: 62ch;
+}
+
+.product-archive .archive-count-badge {
+    padding: 18px 26px;
+    border-radius: 20px;
+    background: linear-gradient(145deg, rgba(var(--primary-rgb, 0, 123, 255), 0.1) 0%, rgba(var(--secondary-rgb, 0, 86, 179), 0.03) 100%);
+    border: 1px solid rgba(var(--primary-rgb, 0, 123, 255), 0.18);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    min-width: 146px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+:is(.theme-dark, html.theme-dark, body.theme-dark) .product-archive .archive-count-badge {
+    background: linear-gradient(145deg, rgba(var(--primary-rgb, 59, 130, 246), 0.18) 0%, rgba(15, 23, 42, 0.65) 100%);
+    border-color: rgba(var(--primary-rgb, 96, 165, 250), 0.28);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+:is(.theme-dark, html.theme-dark, body.theme-dark) .product-archive .archive-count-badge .count-num {
+    color: #60a5fa;
+}
+
+.product-archive .archive-filter-bar {
+    padding: 12px 16px;
+    border-radius: 18px;
+    background: var(--card-bg, #ffffff);
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 16px -6px rgba(15, 23, 42, 0.06);
+    margin-bottom: 28px;
+}
+
+:is(.theme-dark, html.theme-dark, body.theme-dark) .product-archive .archive-filter-bar {
+    background: #141b2d;
+    border-color: rgba(255, 255, 255, 0.09);
+    box-shadow: 0 6px 20px -6px rgba(0, 0, 0, 0.4);
+}
+
+.product-archive .sidebar-widget {
+    border-radius: 22px;
+    padding: 22px 18px;
+    box-shadow: 0 8px 26px -12px rgba(15, 23, 42, 0.07);
+}
+
+:is(.theme-dark, html.theme-dark, body.theme-dark) .product-archive .sidebar-widget {
+    background: #141b2d;
+    border-color: rgba(255, 255, 255, 0.09);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
+}
+
+.product-archive .sidebar-widget .widget-title {
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.product-archive .sidebar-widget .category-list li a {
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    transition: transform 0.22s var(--ease-smooth),
+                background-color 0.22s ease,
+                color 0.22s ease;
+}
+
+.product-archive .sidebar-widget .category-list li.current-cat a {
+    background: linear-gradient(135deg, rgba(var(--primary-rgb, 0, 123, 255), 0.13) 0%, rgba(var(--secondary-rgb, 0, 86, 179), 0.05) 100%);
+    box-shadow: inset 0 0 0 1px rgba(var(--primary-rgb, 0, 123, 255), 0.2);
+}
+
+:is(.theme-dark, html.theme-dark, body.theme-dark) .product-archive .sidebar-widget .category-list li.current-cat a {
+    background: linear-gradient(135deg, rgba(var(--primary-rgb, 59, 130, 246), 0.22) 0%, rgba(var(--secondary-rgb, 37, 99, 235), 0.09) 100%);
+    box-shadow: inset 0 0 0 1px rgba(var(--primary-rgb, 96, 165, 250), 0.32);
+    color: #93c5fd;
+}
+
+.product-archive .sidebar-widget .count {
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1024px) and (min-width: 769px) {
+    .product-archive .archive-content .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+@media (max-width: 768px) {
+    .product-archive .archive-breadcrumbs {
+        margin: 14px 0 12px;
+        padding: 5px 12px;
+    }
+
+    .product-archive .archive-header-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px 18px;
+        border-radius: 20px;
+        gap: 16px;
+        margin-bottom: 16px;
+    }
+
+    .product-archive .archive-count-badge {
+        flex-direction: row;
+        gap: 10px;
+        padding: 10px 16px;
+        min-width: auto;
+        width: 100%;
+        justify-content: flex-start;
+        border-radius: 14px;
+    }
+
+    .product-archive .archive-count-badge .count-label {
+        margin-top: 0;
+    }
+
+    .product-archive .archive-filter-bar {
+        padding: 10px 12px;
+        border-radius: 16px;
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .product-archive .archive-sort-wrap,
+    .product-archive .archive-sort-wrap .sort-form,
+    .product-archive .archive-sort-wrap select {
+        width: 100%;
+    }
 }
 
 
