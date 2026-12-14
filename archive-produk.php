@@ -174,23 +174,67 @@ $all_cats  = get_terms( array( 'taxonomy' => 'kategori_produk', 'hide_empty' => 
             <!-- Product Grid -->
             <div class="archive-content">
                 <?php if ( have_posts() ) : ?>
-                    <div class="product-grid">
+                    <?php
+                    $current_page  = max( 1, (int) get_query_var( 'paged' ) );
+                    $max_pages     = max( 1, (int) $wp_query->max_num_pages );
+                    $per_page      = (int) $wp_query->get( 'posts_per_page' );
+                    if ( $per_page <= 0 ) {
+                        $per_page = 60;
+                    }
+                    $shown_count   = min( $total_products, (int) $wp_query->post_count + ( ( $current_page - 1 ) * $per_page ) );
+                    $remaining     = max( 0, $total_products - $shown_count );
+                    $progress_pct  = $total_products > 0 ? min( 100, round( ( $shown_count / $total_products ) * 100 ) ) : 100;
+                    $tax_slug      = $is_cat_archive ? 'kategori_produk' : ( $is_tag_archive ? 'tag_produk' : '' );
+                    $term_id       = ( $is_tax_archive && isset( $current_term->term_id ) ) ? (int) $current_term->term_id : 0;
+                    $active_order  = isset( $_GET['orderby'] ) ? sanitize_key( wp_unslash( $_GET['orderby'] ) ) : 'terbaru';
+                    ?>
+                    <div class="product-grid" id="catalog-product-grid">
                         <?php
                         while ( have_posts() ) : the_post();
                             get_template_part( 'template-parts/product-card' );
                         endwhile;
                         ?>
                     </div>
-                    
-                    <div class="pagination">
-                        <?php 
-                        the_posts_pagination( array(
-                            'prev_text' => '<svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none"><polyline points="15 18 9 12 15 6"></polyline></svg> <span>Sebelumnya</span>',
-                            'next_text' => '<span>Selanjutnya</span> <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none"><polyline points="9 18 15 12 9 6"></polyline></svg>',
-                            'mid_size'  => 2,
-                        ) );
-                        ?>
-                    </div>
+
+                    <?php if ( $max_pages > $current_page ) : ?>
+                        <div class="catalog-loadmore-wrap" id="catalog-loadmore-wrap">
+                            <div class="catalog-loadmore-meta">
+                                <span class="catalog-loadmore-info">
+                                    Menampilkan <strong id="catalog-shown-count"><?php echo esc_html( $shown_count ); ?></strong> dari <strong id="catalog-total-count"><?php echo esc_html( $total_products ); ?></strong> produk
+                                </span>
+                                <div class="catalog-loadmore-progress" aria-hidden="true">
+                                    <span class="catalog-loadmore-progress-bar" id="catalog-progress-bar" style="width: <?php echo esc_attr( $progress_pct ); ?>%;"></span>
+                                </div>
+                            </div>
+                            <button type="button"
+                                    id="btn-catalog-loadmore"
+                                    class="btn btn-primary catalog-loadmore-btn"
+                                    data-page="<?php echo esc_attr( $current_page ); ?>"
+                                    data-max-pages="<?php echo esc_attr( $max_pages ); ?>"
+                                    data-per-page="<?php echo esc_attr( $per_page ); ?>"
+                                    data-total="<?php echo esc_attr( $total_products ); ?>"
+                                    data-shown="<?php echo esc_attr( $shown_count ); ?>"
+                                    data-taxonomy="<?php echo esc_attr( $tax_slug ); ?>"
+                                    data-term-id="<?php echo esc_attr( $term_id ); ?>"
+                                    data-orderby="<?php echo esc_attr( $active_order ); ?>">
+                                <span class="catalog-loadmore-spinner" aria-hidden="true"></span>
+                                <span class="catalog-loadmore-label">Muat Lebih Banyak</span>
+                                <span class="catalog-loadmore-remaining" id="catalog-remaining-badge">(+<?php echo esc_html( $remaining ); ?>)</span>
+                            </button>
+                            <p class="catalog-loadmore-status" id="catalog-loadmore-status" aria-live="polite"></p>
+                            <noscript>
+                                <div class="pagination">
+                                    <?php
+                                    the_posts_pagination( array(
+                                        'prev_text' => '<svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none"><polyline points="15 18 9 12 15 6"></polyline></svg> <span>Sebelumnya</span>',
+                                        'next_text' => '<span>Selanjutnya</span> <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none"><polyline points="9 18 15 12 9 6"></polyline></svg>',
+                                        'mid_size'  => 2,
+                                    ) );
+                                    ?>
+                                </div>
+                            </noscript>
+                        </div>
+                    <?php endif; ?>
                 <?php else : ?>
                     <div class="no-products-found">
                         <div class="empty-icon">

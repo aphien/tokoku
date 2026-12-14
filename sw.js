@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tokoku-pwa-cache-v4.0.0';
+const CACHE_NAME = 'tokoku-pwa-cache-v4.0.1';
 const PRECACHE_ASSETS = [
     '/',
     '/wp-content/themes/tokoku/style.css',

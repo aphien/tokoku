@@ -11103,5 +11103,164 @@ body {
     }
 }
 
+/* ==========================================================================
+   8. CATALOG LOAD MORE CONTROLS (NON-INTRUSIVE REPLACEMENT FOR PAGINATION)
+   ========================================================================== */
+.catalog-loadmore-wrap {
+    margin-top: 36px;
+    padding-top: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    text-align: center;
+}
+
+.catalog-loadmore-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 280px;
+}
+
+.catalog-loadmore-info {
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    color: var(--text2);
+    font-variant-numeric: tabular-nums;
+}
+
+.catalog-loadmore-info strong {
+    color: var(--text);
+    font-weight: 700;
+}
+
+.catalog-loadmore-progress {
+    width: 100%;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--border);
+    overflow: hidden;
+}
+
+.catalog-loadmore-progress-bar {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--gradient, linear-gradient(135deg, var(--primary) 0%, var(--secondary, var(--primary-dark)) 100%));
+    transition: width 0.4s var(--ease-smooth);
+}
+
+.catalog-loadmore-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 12px 30px;
+    border-radius: 999px;
+    font-family: var(--font-heading);
+    font-size: var(--fs-btn);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+}
+
+.catalog-loadmore-btn:disabled {
+    cursor: wait;
+    opacity: 0.85;
+}
+
+.catalog-loadmore-remaining {
+    font-size: 0.84em;
+    font-weight: 600;
+    opacity: 0.9;
+    font-variant-numeric: tabular-nums;
+}
+
+.catalog-loadmore-spinner {
+    display: none;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: tokokuLoadMoreSpin 0.7s linear infinite;
+    flex-shrink: 0;
+}
+
+.catalog-loadmore-btn.is-loading .catalog-loadmore-spinner {
+    display: inline-block;
+}
+
+.catalog-loadmore-btn.is-loading .catalog-loadmore-remaining {
+    display: none;
+}
+
+.catalog-loadmore-status {
+    margin: 0;
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    min-height: 1.2em;
+    color: var(--text2);
+}
+
+.catalog-loadmore-status.is-done {
+    color: var(--text2);
+    font-weight: 600;
+}
+
+.catalog-loadmore-status.is-error {
+    color: var(--red, #ef4444);
+}
+
+.product-card.catalog-card-enter {
+    animation: tokokuCatalogCardEnter 0.38s var(--ease-smooth) both;
+}
+
+@keyframes tokokuLoadMoreSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes tokokuCatalogCardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+:is(.theme-dark, html.theme-dark, body.theme-dark) .catalog-loadmore-progress {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 768px) {
+    .catalog-loadmore-wrap {
+        margin-top: 26px;
+        gap: 12px;
+    }
+
+    .catalog-loadmore-btn {
+        width: 100%;
+        max-width: 300px;
+        min-height: 44px;
+        padding: 11px 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .product-card.catalog-card-enter {
+        animation: none;
+    }
+}
+
+
 
 

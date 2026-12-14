@@ -3049,6 +3049,15 @@ function tokoku_settings_page_html() {
 
                             <div style="background: #f8fafc; padding: 20px; border-radius: 10px; border: 1px solid #e2e8f0; max-height: 420px; overflow-y: auto; line-height: 1.65; color: #334155; font-size: 0.92rem;">
                                 <h4 style="margin: 0 0 8px 0; color: #1e3a8a; font-size: 1.1rem; font-weight: 800;">
+                                    🚀 Rilis v4.0.1 — Konversi Pagination Katalog Produk Menjadi AJAX Load More Tanpa Mengubah Tampilan
+                                </h4>
+                                <p style="margin: 0 0 14px 0; color: #475569;">
+                                    Pembaruan v4.0.1 mengganti navigasi pagination per halaman pada Katalog Produk, Kategori Produk, dan Tag Produk menjadi <strong>AJAX Load More</strong> (<code>#btn-catalog-loadmore</code>) dengan mempertahankan 100% tampilan dan tata letak katalog. Dilengkapi indikator jumlah produk yang tampil, progress bar tipis, jumlah sisa produk <code>(+N)</code>, dukungan penuh sortir (Terbaru, Termurah, Termahal, Nama A-Z) &amp; modal pemesanan WhatsApp untuk kartu baru, animasi masuk halus, serta fallback <code>&lt;noscript&gt;</code> ramah SEO.
+                                </p>
+
+                                <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 16px 0;">
+
+                                <h4 style="margin: 0 0 8px 0; color: #1e3a8a; font-size: 1.1rem; font-weight: 800;">
                                     🚀 Rilis v4.0.0 — Redesain UI Kekinian &amp; Tipografi Fluid, Schema SEO @graph Google Indexing, Pembaruan Katalog/Tentang/Kontak, Dasbor Admin Hub &amp; Harmonisasi Gradasi Halus
                                 </h4>
                                 <p style="margin: 0 0 14px 0; color: #475569;">

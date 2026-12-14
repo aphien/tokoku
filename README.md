@@ -4,7 +4,7 @@
 
 ### Modern WhatsApp Store Engine • Zero WooCommerce Overhead • Enterprise Ready
 
-[![Release](https://img.shields.io/badge/Release-v4.0.0-059669?style=for-the-badge&logo=github)](https://github.com/aphien/tokoku/releases)
+[![Release](https://img.shields.io/badge/Release-v4.0.1-059669?style=for-the-badge&logo=github)](https://github.com/aphien/tokoku/releases)
 [![WordPress](https://img.shields.io/badge/WordPress-6.7%2B-21759B?style=for-the-badge&logo=wordpress)](https://wordpress.org)
 [![PHP](https://img.shields.io/badge/PHP-7.4%20|%208.0%20|%208.1%20|%208.2-777BB4?style=for-the-badge&logo=php)](https://php.net)
 [![Engine](https://img.shields.io/badge/Engine-WhatsApp%20Direct-25D366?style=for-the-badge&logo=whatsapp)](https://wa.me)
@@ -125,6 +125,14 @@ tokoku/
 ---
 
 ## 📋 Log Pembaruan Resmi (v2.6.0+)
+
+### 🚀 v4.0.1 — Konversi Pagination Katalog Produk Menjadi AJAX Load More Tanpa Mengubah Tampilan
+*Rilis Peningkatan UX Katalog Produk — 15 Desember 2026*
+- **AJAX Load More Katalog Produk (`archive-produk.php`, `functions.php`, `assets/js/main.js`, `assets/css/main.css`)**:
+  - Mengganti pagination per halaman pada halaman Katalog Produk, Kategori Produk, dan Tag Produk menjadi tombol **Muat Lebih Banyak** berbasis AJAX (`tokoku_ajax_load_more_products`) tanpa mengubah tata letak grid, header, filter, maupun kartu produk.
+  - Dilengkapi indikator jumlah produk yang tampil (`Menampilkan X dari Y produk`), progress bar halus, badge sisa produk `(+N)`, animasi masuk kartu halus, dukungan penuh filter kategori/tag, urutan sortir (`terbaru`, `termurah`, `termahal`, `nama`), interaksi klik kartu & modal WhatsApp, serta fallback `<noscript>` untuk mesin pencari.
+
+---
 
 ### 🚀 v4.0.0 — Redesain UI Kekinian & Tipografi Fluid, Schema SEO `@graph` Google Indexing, Katalog/Tentang/Kontak Modern, Dasbor Admin Hub & Engine Gradasi Halus
 *Rilis Mayor UI/UX, SEO Rich Results, Admin Hub & Harmonisasi Gradasi — 13 Desember 2026*

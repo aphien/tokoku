@@ -1536,6 +1536,119 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
+    // 🔄 Product Catalog AJAX Load More (Katalog Produk, Kategori & Tag)
+    const loadMoreBtn = document.getElementById('btn-catalog-loadmore');
+    const catalogGrid = document.getElementById('catalog-product-grid');
+    if (loadMoreBtn && catalogGrid) {
+        const ajaxUrl = (window.tokokuLoadMore && window.tokokuLoadMore.ajaxUrl)
+            || (window.tokokuSearch && window.tokokuSearch.ajaxUrl)
+            || '/wp-admin/admin-ajax.php';
+        const actionName = (window.tokokuLoadMore && window.tokokuLoadMore.action) || 'tokoku_load_more_products';
+        const shownEl = document.getElementById('catalog-shown-count');
+        const progressEl = document.getElementById('catalog-progress-bar');
+        const remainingEl = document.getElementById('catalog-remaining-badge');
+        const statusEl = document.getElementById('catalog-loadmore-status');
+        const labelEl = loadMoreBtn.querySelector('.catalog-loadmore-label');
+        let isLoadingMore = false;
+
+        loadMoreBtn.addEventListener('click', async () => {
+            if (isLoadingMore) return;
+
+            const currentPage = parseInt(loadMoreBtn.dataset.page || '1', 10);
+            const maxPages = parseInt(loadMoreBtn.dataset.maxPages || '1', 10);
+            const nextPage = currentPage + 1;
+
+            if (nextPage > maxPages) return;
+
+            isLoadingMore = true;
+            loadMoreBtn.disabled = true;
+            loadMoreBtn.classList.add('is-loading');
+            if (labelEl) labelEl.textContent = 'Memuat produk...';
+            if (statusEl) {
+                statusEl.textContent = '';
+                statusEl.classList.remove('is-error', 'is-done');
+            }
+
+            try {
+                const formData = new FormData();
+                formData.append('action', actionName);
+                formData.append('page', String(nextPage));
+                formData.append('per_page', loadMoreBtn.dataset.perPage || '60');
+                formData.append('taxonomy', loadMoreBtn.dataset.taxonomy || '');
+                formData.append('term_id', loadMoreBtn.dataset.termId || '0');
+                formData.append('orderby', loadMoreBtn.dataset.orderby || 'terbaru');
+
+                const response = await fetch(ajaxUrl, {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error('HTTP ' + response.status);
+                }
+
+                const result = await response.json();
+                if (!result || !result.success || !result.data) {
+                    throw new Error('Invalid response');
+                }
+
+                const data = result.data;
+                if (data.html) {
+                    const tpl = document.createElement('template');
+                    tpl.innerHTML = data.html.trim();
+                    const fragment = document.createDocumentFragment();
+                    let idx = 0;
+
+                    Array.from(tpl.content.children).forEach((card) => {
+                        card.classList.add('catalog-card-enter');
+                        card.style.animationDelay = Math.min(idx * 24, 240) + 'ms';
+                        fragment.appendChild(card);
+                        idx++;
+                    });
+
+                    catalogGrid.appendChild(fragment);
+                }
+
+                const total = parseInt(data.total || loadMoreBtn.dataset.total || '0', 10);
+                const prevShown = parseInt(loadMoreBtn.dataset.shown || '0', 10);
+                const newShown = Math.min(total || (prevShown + (data.loaded || 0)), prevShown + (data.loaded || 0));
+                const remaining = Math.max(0, total - newShown);
+                const pct = total > 0 ? Math.min(100, Math.round((newShown / total) * 100)) : 100;
+
+                loadMoreBtn.dataset.page = String(data.page || nextPage);
+                loadMoreBtn.dataset.maxPages = String(data.max_pages || maxPages);
+                loadMoreBtn.dataset.shown = String(newShown);
+
+                if (shownEl) shownEl.textContent = String(newShown);
+                if (progressEl) progressEl.style.width = pct + '%';
+                if (remainingEl) remainingEl.textContent = remaining > 0 ? '(+' + remaining + ')' : '';
+
+                if (!data.has_more || remaining <= 0) {
+                    loadMoreBtn.style.display = 'none';
+                    if (statusEl) {
+                        statusEl.textContent = 'Semua produk telah ditampilkan.';
+                        statusEl.classList.add('is-done');
+                    }
+                } else {
+                    loadMoreBtn.disabled = false;
+                    loadMoreBtn.classList.remove('is-loading');
+                    if (labelEl) labelEl.textContent = 'Muat Lebih Banyak';
+                }
+            } catch (err) {
+                loadMoreBtn.disabled = false;
+                loadMoreBtn.classList.remove('is-loading');
+                if (labelEl) labelEl.textContent = 'Muat Lebih Banyak';
+                if (statusEl) {
+                    statusEl.textContent = 'Gagal memuat produk. Silakan coba lagi.';
+                    statusEl.classList.add('is-error');
+                }
+            } finally {
+                isLoadingMore = false;
+            }
+        });
+    }
+
     // ✨ Smooth Scroll-Reveal (Non-Blocking, GPU-Composited & Reduced-Motion Safe)
     scheduleIdleTask(() => {
         const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

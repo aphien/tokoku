@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 
-define( 'TOKOKU_VERSION', '4.0.0' );
+define( 'TOKOKU_VERSION', '4.0.1' );
 define( 'TOKOKU_DIR', get_template_directory() );
 define( 'TOKOKU_URI', get_template_directory_uri() );
 
@@ -158,6 +158,13 @@ function tokoku_scripts() {
         'number'  => tokoku_get_wa_number(),
         'message' => $wa_message,
     ) );
+
+    if ( is_post_type_archive( 'produk' ) || is_tax( 'kategori_produk' ) || is_tax( 'tag_produk' ) ) {
+        wp_localize_script( 'tokoku-main-js', 'tokokuLoadMore', array(
+            'ajaxUrl' => admin_url( 'admin-ajax.php', 'relative' ),
+            'action'  => 'tokoku_load_more_products',
+        ) );
+    }
 }
 add_action( 'wp_enqueue_scripts', 'tokoku_scripts' );
 
@@ -1109,6 +1116,85 @@ function tokoku_modify_product_query( $query ) {
     }
 }
 add_action( 'pre_get_posts', 'tokoku_modify_product_query' );
+
+/**
+ * AJAX Handler: Load More Produk pada Halaman Katalog Produk (Arsip, Kategori & Tag)
+ */
+function tokoku_ajax_load_more_products() {
+    $paged    = isset( $_POST['page'] ) ? max( 1, absint( $_POST['page'] ) ) : 2;
+    $per_page = isset( $_POST['per_page'] ) ? absint( $_POST['per_page'] ) : 60;
+    if ( $per_page < 1 || $per_page > 60 ) {
+        $per_page = 60;
+    }
+
+    $orderby  = isset( $_POST['orderby'] ) ? sanitize_key( wp_unslash( $_POST['orderby'] ) ) : 'terbaru';
+    $taxonomy = isset( $_POST['taxonomy'] ) ? sanitize_key( wp_unslash( $_POST['taxonomy'] ) ) : '';
+    $term_id  = isset( $_POST['term_id'] ) ? absint( $_POST['term_id'] ) : 0;
+
+    $args = array(
+        'post_type'           => 'produk',
+        'post_status'         => 'publish',
+        'posts_per_page'      => $per_page,
+        'paged'               => $paged,
+        'ignore_sticky_posts' => true,
+    );
+
+    if ( $term_id > 0 && in_array( $taxonomy, array( 'kategori_produk', 'tag_produk' ), true ) ) {
+        $args['tax_query'] = array(
+            array(
+                'taxonomy' => $taxonomy,
+                'field'    => 'term_id',
+                'terms'    => $term_id,
+            ),
+        );
+    }
+
+    switch ( $orderby ) {
+        case 'termurah':
+            $args['meta_key'] = '_produk_harga';
+            $args['orderby']  = 'meta_value_num';
+            $args['order']    = 'ASC';
+            break;
+        case 'termahal':
+            $args['meta_key'] = '_produk_harga';
+            $args['orderby']  = 'meta_value_num';
+            $args['order']    = 'DESC';
+            break;
+        case 'nama':
+            $args['orderby'] = 'title';
+            $args['order']   = 'ASC';
+            break;
+        default:
+            $args['orderby'] = 'date';
+            $args['order']   = 'DESC';
+            break;
+    }
+
+    $query = new WP_Query( $args );
+
+    ob_start();
+    if ( $query->have_posts() ) {
+        while ( $query->have_posts() ) {
+            $query->the_post();
+            get_template_part( 'template-parts/product-card' );
+        }
+    }
+    $html = ob_get_clean();
+    wp_reset_postdata();
+
+    $max_pages = (int) $query->max_num_pages;
+
+    wp_send_json_success( array(
+        'html'      => $html,
+        'page'      => $paged,
+        'max_pages' => $max_pages,
+        'loaded'    => (int) $query->post_count,
+        'total'     => (int) $query->found_posts,
+        'has_more'  => $paged < $max_pages,
+    ) );
+}
+add_action( 'wp_ajax_tokoku_load_more_products', 'tokoku_ajax_load_more_products' );
+add_action( 'wp_ajax_nopriv_tokoku_load_more_products', 'tokoku_ajax_load_more_products' );
 
 /**
  * ====================================================
